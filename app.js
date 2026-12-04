@@ -1,0 +1,205 @@
+// Handy 官网脚本：中英文、深浅色、截图切换、更新日志、版本信息
+(() => {
+  const root = document.documentElement;
+  const media = matchMedia('(prefers-color-scheme: dark)');
+  const EN = window.HANDY_EN || {};
+
+  // ---------- 语言：默认跟随浏览器，手动选过就记在 localStorage ----------
+  const savedLang = localStorage.getItem('handy-lang');
+  let lang = savedLang === 'zh' || savedLang === 'en' ? savedLang
+           : ((navigator.languages || [navigator.language]).some(l => /^zh/i.test(l)) ? 'zh' : 'en');
+  const t = (zh, en) => lang === 'en' ? en : zh;
+
+  // 页面里的中文文案（HTML 原文）先记下来；英文从 i18n.js 按键取
+  const SEL = 'h1,h2,h3,h4,p,li,summary,a,button,.perm-name,.perm-who,.perm-why,.stats > div > span';
+  const cjk = /[一-鿿]/;
+  const cand = [...document.querySelectorAll(SEL)].filter(e => !e.closest('#log,#tourSeg,#tourCap,[data-noi18n]') && cjk.test(e.innerHTML));
+  const candSet = new Set(cand);
+  const texts = cand.filter(e => { for (let p = e.parentElement; p; p = p.parentElement) if (candSet.has(p)) return false; return true; })
+    .map(el => ({ el, zh: el.innerHTML, key: el.textContent.replace(/[\s0-9.]/g, '') }));
+  const missing = texts.filter(x => !(x.key in EN)).map(x => x.key);
+  if (missing.length) console.warn('[i18n] 缺英文：', missing);
+
+  const META = {
+    zh: { title: 'Handy 随手 — 一个菜单栏图标，装下十二个顺手的小工具',
+          desc: 'Handy（随手）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……全部在本机运行，不联网。' },
+    en: { title: 'Handy — Twelve handy tools in one menu bar icon',
+          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, cleanup and clean mode. Everything runs on your Mac, offline.' },
+  };
+
+  function applyLang() {
+    root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.title = META[lang].title;
+    document.querySelector('meta[name="description"]').content = META[lang].desc;
+    texts.forEach(x => { x.el.innerHTML = lang === 'en' && x.key in EN ? EN[x.key] : x.zh; });
+    const lb = document.getElementById('langBtn');
+    lb.textContent = lang === 'en' ? '中文' : 'EN';
+    lb.title = lb.ariaLabel = lang === 'en' ? '切换到中文' : 'Switch to English';
+    const tb = document.getElementById('themeBtn');
+    tb.title = tb.ariaLabel = t('切换深浅色', 'Toggle appearance');
+    document.querySelector('.hero-icon').alt = t('Handy 图标', 'Handy icon');
+    buildTour();
+    fillMeta();
+    loadChangelog();
+  }
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'en' ? 'zh' : 'en';
+    localStorage.setItem('handy-lang', lang);
+    applyLang();
+  });
+
+  // ---------- 深浅色：auto → light → dark 循环 ----------
+  const order = ['auto', 'light', 'dark'];
+  const saved = localStorage.getItem('handy-theme');
+  if (order.includes(saved)) root.dataset.theme = saved;
+  const isDark = () => root.dataset.theme === 'dark' || (root.dataset.theme === 'auto' && media.matches);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = order[(order.indexOf(root.dataset.theme) + 1) % order.length];
+    root.dataset.theme = next;
+    localStorage.setItem('handy-theme', next);
+    applyShots();
+  });
+  media.addEventListener('change', applyShots);
+
+  // 截图跟着深浅色换：assets/shots/<名字>-light.png / -dark.png（中英文共用）
+  function shotURL(name) { return `assets/shots/${name}-${isDark() ? 'dark' : 'light'}.png`; }
+  function applyShots() {
+    document.querySelectorAll('img.themed').forEach(img => {
+      const url = shotURL(img.dataset.shot);
+      if (!img.src.endsWith(url)) img.src = url;
+    });
+  }
+  applyShots();
+
+  // ---------- 界面导览 ----------
+  const pages = [
+    ['general',    '通用', 'General', '开机自启动、各项权限的授权状态，一页看完。', 'Launch at login and the status of every permission, on one page.'],
+    ['resources',  '资源占用', 'Resources', '随手自己的内存、CPU、唤醒次数和耗电等级，以及每个功能常驻时的开销。', 'Handy’s own memory, CPU, wakeups and energy impact, plus what each tool costs while on.'],
+    ['capture',    '截图', 'Screenshot', '快捷键、截图后的动作、标注工具和钉图，都能按习惯调整。', 'Hotkeys, after‑capture actions, annotation tools and pins, all adjustable to your habits.'],
+    ['viewer',     '看图', 'Viewer', '设为图片默认打开方式，滚轮翻页或缩放，同一个文件夹只开一个窗口。', 'Make it your default image app, flip or zoom with the wheel, one window per folder.'],
+    ['notch',      '刘海美化', 'Notch', '给当前壁纸加上纯黑菜单栏，随时还原原来的壁纸。', 'Adds a pure black menu bar to your wallpaper, restorable at any time.'],
+    ['veil2',      '防窥护盾', 'Privacy Shield', '调节模糊程度、遮罩透明度，还能先预览遮挡效果。', 'Tune the blur strength and overlay opacity, and preview the effect first.'],
+    ['markdown',   'Markdown', 'Markdown', '设成 .md 的默认打开方式，选择阅读或编辑布局、字号和自动保存。', 'Set it as the default for .md, choose read or edit layout, font size and autosave.'],
+    ['rightclick', '右键菜单', 'Right‑Click', '访达右键里每一项都能单独开关，还可以加自己的模板和常用目录。', 'Toggle every Finder menu item, and add your own templates and favorite folders.'],
+    ['menubar',    '菜单栏折叠', 'Menu Bar', '拖动图标，在“显示”和“折叠”两栏之间调整。', 'Drag icons between the “Shown” and “Folded” rows.'],
+    ['mouse',      '鼠标', 'Mouse', '平滑滚动、单独翻转方向，步长和速度按手感调。', 'Smooth scrolling, independent direction, step and speed tuned to taste.'],
+    ['adkiller',   '广告消灭器', 'Ad Skipper', '每个 App 一套跳过规则，智能模式会识别屏幕上的文字，下方是运行日志。', 'Skip rules per app; smart mode reads on‑screen text, with a live log below.'],
+    ['cleaner',    '清理', 'Cleaner', '垃圾清理和彻底卸载，删除的文件都先进废纸篓。', 'Junk cleanup and full uninstall; everything goes to the Trash first.'],
+    ['cleanmode',  '清洁模式', 'Clean Mode', '一键进入，可以设置自动退出时间，退出方法就写在页面里。', 'Enter with one click, set the auto‑exit time; how to exit is right on the page.'],
+    ['about',      '关于', 'About', '版本信息和全部功能一览。', 'Version info and an overview of every tool.'],
+  ];
+  const seg = document.getElementById('tourSeg');
+  const tourImg = document.getElementById('tourImg');
+  const tourCap = document.getElementById('tourCap');
+  let tourIdx = 2;
+  function buildTour() {
+    seg.innerHTML = '';
+    pages.forEach((p, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.role = 'tab'; b.textContent = t(p[1], p[2]);
+      b.setAttribute('aria-selected', idx === tourIdx ? 'true' : 'false');
+      b.addEventListener('click', () => select(idx));
+      seg.appendChild(b);
+    });
+    tourCap.textContent = t(pages[tourIdx][3], pages[tourIdx][4]);
+    tourImg.alt = t('Handy 设置窗口：', 'Handy settings: ') + t(pages[tourIdx][1], pages[tourIdx][2]);
+  }
+  function select(idx) {
+    tourIdx = idx;
+    const p = pages[idx];
+    [...seg.children].forEach((b, i) => b.setAttribute('aria-selected', i === idx ? 'true' : 'false'));
+    seg.children[idx].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    tourImg.classList.add('fading');
+    setTimeout(() => {
+      tourImg.dataset.shot = p[0];
+      tourImg.alt = t('Handy 设置窗口：', 'Handy settings: ') + t(p[1], p[2]);
+      tourImg.onload = () => tourImg.classList.remove('fading');
+      tourImg.src = shotURL(p[0]);
+      tourCap.textContent = t(p[3], p[4]);
+    }, 160);
+  }
+  window.addEventListener('load', () => setTimeout(() => pages.forEach(([n]) => { new Image().src = shotURL(n); }), 800));
+
+  // ---------- 版本、大小、校验值（切换语言后要重新填） ----------
+  const info = { ver: null, size: null, sha: null };
+  const fmtSize = b => (b / 1048576).toFixed(1);
+  function fillMeta() {
+    if (info.ver) {
+      const zip = `Handy-${info.ver}.zip`;
+      document.querySelectorAll('[data-version]').forEach(e => e.textContent = 'V' + info.ver);
+      document.querySelectorAll('[data-zipname]').forEach(e => e.textContent = zip);
+      // 部署到 GitHub Pages 时安装包放在 Releases（site-config.js 里写 repo）；本地预览用 downloads/
+      const repo = (window.HANDY_CONFIG || {}).repo;
+      document.getElementById('dlBtn').href = repo ? `https://github.com/${repo}/releases/download/v${info.ver}/${zip}` : `downloads/${zip}`;
+    }
+    if (info.size) {
+      document.querySelectorAll('[data-size]').forEach(e => e.textContent = fmtSize(info.size) + ' MB');
+      document.querySelectorAll('[data-size-short]').forEach(e => e.textContent = fmtSize(info.size));
+    }
+    if (info.sha) document.getElementById('sha').textContent = info.sha;
+  }
+  const get = u => fetch(u).then(r => r.ok ? r.text() : null).catch(() => null);
+  Promise.all([get('VERSION'), get('downloads/size')]).then(async ([ver, size]) => {
+    info.ver = ver && ver.trim() || null;
+    info.size = size && +size > 0 ? +size : null;
+    if (info.ver) info.sha = ((await get(`downloads/Handy-${info.ver}.zip.sha256`)) || '').trim() || null;
+    fillMeta();
+  });
+
+  // ---------- 更新日志：只取随手自己的版本（“---” 之前），按 “## Vx.y.z (日期)” 拆开 ----------
+  const SHOW = 1;   // 默认只露出最新一版，其余点按钮展开
+  const logCache = {};
+  let logToken = 0;
+  function loadChangelog() {
+    const my = ++logToken;
+    const file = lang === 'en' ? 'CHANGELOG.en.md' : 'CHANGELOG.md';
+    (logCache[file] ? Promise.resolve(logCache[file]) : fetch(file).then(r => { if (!r.ok) throw 0; return r.text(); }))
+      .then(md => { logCache[file] = md; if (my === logToken) renderLog(md); })
+      .catch(() => { if (my === logToken) document.getElementById('log').innerHTML =
+        `<p class="muted">${t('更新日志需要通过本地服务器打开页面才能载入。', 'The changelog loads when the page is served over HTTP.')}</p>`; });
+  }
+  function renderLog(md) {
+    const log = document.getElementById('log');
+    const parts = md.split(/\n---\n/)[0].split(/^## /m).slice(1);
+    log.innerHTML = '';
+    parts.forEach((part, i) => {
+      const nl = part.indexOf('\n');
+      const head = part.slice(0, nl).trim();
+      const body = part.slice(nl + 1).trim();
+      const m = head.match(/^V?([\d.]+)\s*(?:[(（]([^)）]+)[)）])?/);
+      const el = document.createElement('article');
+      el.className = 'release' + (i >= SHOW ? ' hidden' : '');
+      el.innerHTML = `
+        <div class="rel-meta">
+          <div class="rel-ver">${m ? 'V' + m[1] : head}</div>
+          ${m && m[2] ? `<div class="rel-date">${m[2]}</div>` : ''}
+          ${i === 0 ? `<span class="rel-tag">${t('最新', 'Latest')}</span>` : ''}
+        </div>
+        <div class="rel-body">${window.marked ? marked.parse(body) : `<pre>${body}</pre>`}</div>`;
+      log.appendChild(el);
+    });
+    const more = document.getElementById('logMore');
+    let open = false;
+    const label = () => more.textContent = open ? t('收起', 'Show less')
+      : t(`查看全部更新日志（${parts.length} 个版本）`, `View full changelog (${parts.length} versions)`);
+    more.hidden = parts.length <= SHOW;
+    label();
+    more.onclick = () => {
+      open = !open;
+      log.querySelectorAll('.release').forEach((e, i) => e.classList.toggle('hidden', !open && i >= SHOW));
+      label();
+      if (!open) document.getElementById('changelog').scrollIntoView({ behavior: 'smooth' });
+    };
+  }
+
+  applyLang();
+
+  // ---------- 导航阴影、渐显 ----------
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+})();

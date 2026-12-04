@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handy 随手 — 一个菜单栏图标，装下十二个顺手的小工具</title>
+<meta name="description" content="Handy（随手）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……全部在本机运行，不联网。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 导航 -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="26" height="26"><span>Handy</span></a>
+    <nav class="nav-links">
+      <a href="#features">功能</a>
+      <a href="#tour">界面</a>
+      <a href="#privacy">隐私</a>
+      <a href="#install">安装</a>
+      <a href="#changelog">更新日志</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+      <button class="theme-btn" id="themeBtn" aria-label="切换深浅色" title="切换深浅色">
+        <svg class="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"/></svg>
+        <svg class="i-light" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>
+        <svg class="i-dark" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn btn-sm" href="#download">下载</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 首屏 -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-text reveal">
+    <img class="hero-icon" src="assets/icon.png" alt="Handy 图标" width="112" height="112">
+    <p class="eyebrow">Handy · 随手</p>
+    <h1>一个图标，<br class="br-sm">十二件趁手工具。</h1>
+    <p class="lead">截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理……<br>原生 macOS 菜单栏 App，全部在本机运行，不联网。</p>
+    <div class="cta">
+      <a class="btn btn-lg" href="#download" data-dl>
+        <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+        免费下载 <span class="ver" data-version>V1.10.0</span>
+      </a>
+      <a class="link-arrow" href="#tour">看看界面 <span>›</span></a>
+    </div>
+    <p class="fine">macOS 14 Sonoma 及以上 · Apple 芯片 · <span data-size>1.5 MB</span></p>
+  </div>
+  <div class="wrap hero-shot reveal">
+    <div class="shot-stage">
+      <img class="shot themed" data-shot="general" alt="Handy 设置窗口：通用" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- 数字条 -->
+<section class="stats wrap reveal">
+  <div><b>12</b><span>个小工具</span></div>
+  <div><b><span data-size-short>1.5</span><small>MB</small></b><span>下载体积</span></div>
+  <div><b>0</b><span>次联网</span></div>
+  <div><b>0%</b><span>停用后的占用</span></div>
+</section>
+
+<!-- 功能 -->
+<section class="section" id="features">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">功能</p>
+      <h2>零零碎碎的小工具，<br>收进一个菜单栏图标。</h2>
+      <p class="sub">每个功能都能单独开关。不用的关掉，它就真的停了：不注册快捷键，不开摄像头，也不在后台扫描。</p>
+    </header>
+
+    <div class="group reveal">
+      <h3 class="group-title">截图与图像</h3>
+      <div class="cards">
+        <article class="card card-wide" style="--c1:#4f8cff;--c2:#2563eb">
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg></div>
+          <h4>截图</h4>
+          <p>框选截图，指针移到窗口上会自动吸附整个窗口。截完直接标注箭头、文字、马赛克、序号，然后复制、保存，或者钉在桌面最上层当参考。</p>
+          <ul class="chips"><li>标注</li><li>贴图</li><li>快捷键</li></ul>
+        </article>
+        <article class="card" style="--c1:#ff9f45;--c2:#f05a28">
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17"/></svg></div>
+          <h4>看图</h4>
+          <p>双击图片秒开，左右键翻看同一文件夹里的其它图片。</p>
+        </article>
+        <article class="card" style="--c1:#ff6fa8;--c2:#e0367a">
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17" stroke-width="3"/></svg></div>
+          <h4>刘海美化</h4>
+          <p>把菜单栏变成纯黑，刘海融进去，看不出来。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <h3 class="group-title">隐私</h3>
+      <div class="cards">
+        <article class="card card-feature" style="--c1:#7b7bff;--c2:#4b44d6">
+          <div class="feature-text">
+            <div class="tile"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20 20 4"/></svg></div>
+            <h4>防窥护盾</h4>
+            <p>用摄像头在本机识别人脸：你离开座位、转头不看，或者身后有人盯着屏幕，就自动把屏幕模糊遮住，回来立刻恢复。</p>
+            <p class="muted">画面只在内存里逐帧分析，不保存、不上传。关掉“守护屏幕”时，摄像头彻底关闭。</p>
+          </div>
+          <img class="feature-shot themed" data-shot="veil2" alt="防窥护盾设置页" loading="lazy">
+        </article>
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <h3 class="group-title">效率</h3>
+      <div class="cards cards-3">
+        <article class="card" style="--c1:#5b8def;--c2:#3554c8">
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 15V9l2 2.5L12 9v6M15 9v6m-1.8-1.8L15 15l1.8-1.8"/></svg></div>
+          <h4>Markdown</h4>
+          <p>轻量的 .md 阅读和编辑：目录跳转、分栏实时预览、自动保存。在访达里按空格，就能看到排好版的效果。</p>
+        </article>
+        <article class="card" style="--c1:#43a9f5;--c2:#1f74d1">
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20z"/><path d="M9 11h6M9 14h6M9 17h4"/></svg></div>
+          <h4>右键菜单</h4>
+          <p>访达右键直接新建 Word、Excel、Markdown 等文件，拷贝路径，在终端或编辑器里打开，剪切粘贴。</p>
+        </article>
+        <article class="card" style="--c1:#ffc94a;--c2:#f29b16">
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18M13.5 6v4"/></svg></div>
+          <h4>菜单栏折叠</h4>
+          <p>把不常用的菜单栏图标收起来，点 ‹ 再展开，带刘海的屏幕也不会挤。</p>
+        </article>
+        <article class="card" style="--c1:#5c9dff;--c2:#2f6be0">
+          <div class="tile"><svg viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 3v6"/></svg></div>
+          <h4>鼠标</h4>
+          <p>普通鼠标的滚轮也能像触控板一样平滑滚动，滚动方向可以和触控板分开设置。</p>
+        </article>
+        <article class="card" style="--c1:#ff7a59;--c2:#e2452c">
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6 6 0 0 1 12 20.5h-.5a6 6 0 0 1-5-2.7L4 14a1.5 1.5 0 0 1 2.4-1.8L9 15"/></svg></div>
+          <h4>广告消灭器</h4>
+          <p>识别 iPhone 镜像窗口里的开屏和弹窗广告，自动帮你点掉。</p>
+        </article>
+        <article class="card card-ghost">
+          <div class="tile tile-ghost"><svg viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17z"/><path d="m12 12 4-3"/><path d="M12 7.5v1M7.5 12h1M15.5 12h1"/></svg></div>
+          <h4>资源占用</h4>
+          <p>随手自己用了多少内存、CPU，耗电高不高，每个功能常驻的开销是多少，都摆在设置里给你看。</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="group reveal">
+      <h3 class="group-title">系统</h3>
+      <div class="cards cards-3">
+        <article class="card card-wide" style="--c1:#4cc77a;--c2:#21924b">
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l1 13h9l1-13M10.5 10.5v6M13.5 10.5v6"/></svg></div>
+          <h4>清理</h4>
+          <p>一键扫描缓存、日志、废纸篓等垃圾；卸载 App 时把它留在资源库里的配置、缓存、容器也一起找出来。所有删除都先移到废纸篓，误删还能找回来。</p>
+          <ul class="chips"><li>垃圾清理</li><li>彻底卸载</li><li>移到废纸篓</li></ul>
+        </article>
+        <article class="card" style="--c1:#9a7cff;--c2:#5b46e0">
+          <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2z"/><path d="M18.5 3.5v3M17 5h3"/></svg></div>
+          <h4>清洁模式</h4>
+          <p>擦屏幕、擦键盘前点一下：键盘和触控板暂时失灵，擦完同时按住 ⇧⌥⌘L 就能退出。</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 清洁模式大图 -->
+<section class="showcase-dark reveal">
+  <div class="sd-media"><img src="assets/shots/cleanscreen.jpg" alt="清洁模式全屏界面" loading="lazy"></div>
+  <div class="sd-copy wrap">
+    <p class="eyebrow">清洁模式</p>
+    <h2>放心擦，<br>不会按错。</h2>
+    <p>进入后整个屏幕换成柔和的流光，键盘和触控板都暂时不起作用。擦完同时按住 ⇧⌥⌘L 两秒退出，或者长按右上角的按钮。超过设定时间也会自动退出。</p>
+  </div>
+</section>
+
+<!-- 界面导览 -->
+<section class="section" id="tour">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">界面</p>
+      <h2>一个设置窗口，<br>管住所有功能。</h2>
+      <p class="sub">下面都是 Handy 的真实截图，会跟着页面的深浅色一起切换。</p>
+    </header>
+    <div class="tour reveal">
+      <div class="seg-scroll"><div class="seg" id="tourSeg" role="tablist"></div></div>
+      <div class="tour-stage">
+        <img class="shot themed" id="tourImg" data-shot="capture" alt="">
+      </div>
+      <p class="tour-cap" id="tourCap"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 隐私与资源 -->
+<section class="section section-alt" id="privacy">
+  <div class="wrap split">
+    <div class="split-copy reveal">
+      <p class="eyebrow">隐私与资源</p>
+      <h2>关掉，<br>就是真的关掉。</h2>
+      <ul class="ticks">
+        <li><b>不联网。</b>没有账号、没有统计、没有自动上报。更新日志写在 App 里，你也能在本页看到。</li>
+        <li><b>停用即释放。</b>停用的功能不注册快捷键、不开摄像头、不扫描屏幕，菜单里也不显示；关掉设置窗口，它占的内存也会放掉。</li>
+        <li><b>占用看得见。</b>“资源占用”页实时显示随手的内存、CPU、唤醒次数和耗电等级，每个功能常驻时要花多少也写得清清楚楚。</li>
+        <li><b>原生、轻量。</b>用 Objective‑C 和 AppKit 写成，没有 Electron，下载包只有 <span data-size>1.5 MB</span>。</li>
+      </ul>
+    </div>
+    <div class="split-media reveal">
+      <img class="shot themed" data-shot="resources" alt="资源占用页" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- 权限 -->
+<section class="section" id="permissions">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">权限</p>
+      <h2>只为用到的功能申请权限。</h2>
+      <p class="sub">第一次打开某个功能时，macOS 才会请你授权。不用的功能不需要授权；授权后也可以随时在“系统设置 › 隐私与安全性”里撤销。</p>
+    </header>
+    <details class="perm-wrap reveal">
+      <summary class="perm-sum"><span class="perm-chips"><span class="pc"><span class="dot" style="--d:#3b82f6"></span>屏幕录制</span><span class="pc"><span class="dot" style="--d:#8b5cf6"></span>辅助功能</span><span class="pc"><span class="dot" style="--d:#22c55e"></span>摄像头</span><span class="pc"><span class="dot" style="--d:#f59e0b"></span>完全磁盘访问</span><span class="pc"><span class="dot" style="--d:#06b6d4"></span>访达扩展</span><span class="pc"><span class="dot" style="--d:#94a3b8"></span>文件夹访问</span></span><span class="perm-more"><span class="c">查看每项权限的用途</span><span class="o">收起</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+    <div class="perm">
+      <div class="perm-row"><div class="perm-name"><span class="dot" style="--d:#3b82f6"></span>屏幕录制</div><div class="perm-who">截图 · 广告消灭器 · 菜单栏折叠</div><div class="perm-why">读取屏幕画面来截图、识别镜像窗口里的广告，以及显示被折叠图标的样子。授权后需要退出并重新打开 Handy。</div></div>
+      <div class="perm-row"><div class="perm-name"><span class="dot" style="--d:#8b5cf6"></span>辅助功能</div><div class="perm-who">清洁模式 · 鼠标 · 菜单栏折叠 · 广告消灭器</div><div class="perm-why">屏蔽键盘和触控板、接管滚轮、移动菜单栏图标、模拟点击。右键菜单新建文件后自动进入改名，也会用到（可选）。</div></div>
+      <div class="perm-row"><div class="perm-name"><span class="dot" style="--d:#22c55e"></span>摄像头</div><div class="perm-who">防窥护盾</div><div class="perm-why">只在打开“守护屏幕”时使用，画面在内存里分析，不保存、不上传。</div></div>
+      <div class="perm-row"><div class="perm-name"><span class="dot" style="--d:#f59e0b"></span>完全磁盘访问 <em>可选</em></div><div class="perm-who">清理</div><div class="perm-why">用来查看废纸篓、找到沙盒 App 留下的数据。不授权也能用，只是卸载时可能找不全。</div></div>
+      <div class="perm-row"><div class="perm-name"><span class="dot" style="--d:#06b6d4"></span>访达扩展</div><div class="perm-who">右键菜单 · Markdown 空格预览</div><div class="perm-why">在“系统设置 › 通用 › 登录项与扩展”里勾选“随手”的访达扩展；快速查看扩展装好后会自动启用。</div></div>
+      <div class="perm-row"><div class="perm-name"><span class="dot" style="--d:#94a3b8"></span>文件夹访问</div><div class="perm-who">看图</div><div class="perm-why">读取你打开的图片所在的文件夹，好左右翻看同一个文件夹里的其它图片。</div></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<!-- 安装 -->
+<section class="section section-alt" id="install">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">安装</p>
+      <h2>三步装好。</h2>
+      <p class="sub">Handy 是个人开发的免费工具，没有加入 Apple 开发者计划做公证，所以第一次打开时 macOS 会拦一下。下面是放行的方法。</p>
+    </header>
+    <ol class="steps reveal">
+      <li>
+        <span class="step-n">1</span>
+        <h4>下载并解压</h4>
+        <p>下载 <code data-zipname>Handy-1.10.0.zip</code>，双击解压，把“随手.app”拖进“应用程序”文件夹。</p>
+      </li>
+      <li>
+        <span class="step-n">2</span>
+        <h4>第一次打开时放行</h4>
+        <p>如果弹出“无法验证开发者”或“Apple 无法检查其是否包含恶意软件”：</p>
+        <p><b>macOS 15 及以上：</b>先点“完成”，然后打开 <i>系统设置 › 隐私与安全性</i>，滚到最下面，点“随手”旁边的“仍要打开”，再输入密码确认。</p>
+        <p><b>macOS 14：</b>在“应用程序”里按住 Control 点“随手”（或右键），选“打开”，再点“打开”。</p>
+      </li>
+      <li>
+        <span class="step-n">3</span>
+        <h4>在菜单栏里找到它</h4>
+        <p>Handy 没有程序坞图标，只在菜单栏右上角显示一个图标。点它打开设置，按需要启用功能，再按提示授权。</p>
+      </li>
+    </ol>
+    <details class="term reveal">
+      <summary>熟悉终端？也可以用一行命令放行</summary>
+      <pre><code>xattr -dr com.apple.quarantine /Applications/随手.app</code></pre>
+      <p>这行命令会去掉下载时系统加上的“隔离”标记，效果和上面的“仍要打开”一样。</p>
+    </details>
+  </div>
+</section>
+
+<!-- 更新日志 -->
+<section class="section" id="changelog">
+  <div class="wrap narrow">
+    <header class="sec-head reveal">
+      <p class="eyebrow">更新日志</p>
+      <h2>一直在变好。</h2>
+    </header>
+    <div class="log" id="log"><p class="muted">正在载入更新日志…</p></div>
+    <div class="log-more"><button class="btn btn-ghost" id="logMore" data-noi18n hidden>显示全部版本</button></div>
+  </div>
+</section>
+
+<!-- 下载 -->
+<section class="download" id="download">
+  <div class="download-glow" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <img src="assets/icon.png" alt="" width="96" height="96" class="dl-icon">
+    <h2>现在就让 Mac<br>更顺手一点。</h2>
+    <a class="btn btn-lg" id="dlBtn" href="downloads/Handy-1.10.0.zip" download>
+      <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+      下载 Handy <span class="ver" data-version>V1.10.0</span>
+    </a>
+    <p class="fine"><span data-zipname>Handy-1.10.0.zip</span> · <span data-size>1.5 MB</span> · macOS 14+ · Apple 芯片</p>
+    <p class="fine sha">SHA-256 <code id="sha">—</code></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="brand"><img src="assets/icon.png" alt="" width="20" height="20"><span>Handy 随手</span></div>
+    <p>全部在本机运行，不联网 · 免费 · Markdown 渲染使用 marked（MIT）</p>
+  </div>
+</footer>
+
+<script src="assets/marked.min.js"></script>
+<script src="site-config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
