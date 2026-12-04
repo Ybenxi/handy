@@ -174,7 +174,8 @@
       const m = head.match(/^V?([\d.]+)\s*(?:[(（]([^)）]+)[)）])?/);
       return { ver: m ? m[1] : head, date: m && m[2], body: part.slice(nl + 1).trim() };
     });
-    const list = IS_CHANGELOG ? all : all.slice(0, 1);
+    if (IS_CHANGELOG) { renderFull(all); return; }
+    const list = all.slice(0, 1);
     log.innerHTML = '';
     list.forEach((r, i) => {
       const el = document.createElement('article');
@@ -197,6 +198,75 @@
       scrolledToHash = true;
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (target) target.scrollIntoView();
+    }
+  }
+
+  // ---------- 更新日志子页：概览、搜索、左侧时间轴、每版一张卡片 ----------
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const plain = s => s.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
+  function summaryOf(body) {
+    const lead = body.split('\n')[0];
+    const first = !/^[-*\d]/.test(lead) ? lead : (body.match(/^- (.+)$/m) || [, body])[1];
+    const bold = first.match(/^\*\*(.+?)\*\*/);
+    let s = plain(bold ? bold[1] : first.split(/[：:。.]/)[0]);
+    return s.length > 60 ? s.slice(0, 58) + '…' : s;
+  }
+  function tagsOf(r, i, n) {
+    const tags = [];
+    if (i === 0) tags.push(['latest', t('最新', 'Latest')]);
+    if (i === n - 1 && i > 0) tags.push(['fix', t('首个版本', 'First release')]);
+    if (/\.0$/.test(r.ver) && /新模块|重做|New module|Redesign/i.test(r.body)) tags.push(['major', t('重要更新', 'Major')]);
+    else if (/修复|fix/i.test(r.body) && !/\.0$/.test(r.ver)) tags.push(['fix', t('修复', 'Fixes')]);
+    return tags;
+  }
+  let railScroll = () => {};
+  addEventListener('scroll', () => requestAnimationFrame(() => railScroll()), { passive: true });
+  function renderFull(all) {
+    const log = document.getElementById('log'), rail = document.getElementById('clIndex');
+    const dates = all.map(r => r.date).filter(Boolean).sort();
+    document.getElementById('clOverview').innerHTML = [
+      [t('首个版本', 'First release'), dates[0] || '—'],
+      [t('最近更新', 'Last update'), dates[dates.length - 1] || '—'],
+      [t('版本数量', 'Releases'), all.length],
+    ].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('');
+    const input = document.getElementById('clSearch');
+    input.placeholder = t('搜索版本、功能或日期', 'Search versions, features or dates');
+    log.innerHTML = all.map((r, i) => {
+      const html = window.marked ? marked.parse(r.body).replace(/^<ul>/, '<ol class="rel-list">').replace(/<\/ul>\s*$/, '</ol>') : `<pre>${esc(r.body)}</pre>`;
+      return `<article class="rel-card" id="${anchor(r.ver)}" data-search="${esc((r.ver + ' ' + (r.date || '') + ' ' + plain(r.body)).toLowerCase())}">
+        <div class="rel-top"><time>${r.date || ''}</time>${tagsOf(r, i, all.length).map(([c, l]) => `<span class="rel-chip ${c}">${l}</span>`).join('')}</div>
+        <h2 class="rel-big"><a href="#${anchor(r.ver)}">V${r.ver}</a></h2>
+        <p class="rel-sum">${esc(summaryOf(r.body))}</p>
+        <div class="rel-body">${html}</div>
+      </article>`;
+    }).join('') + `<p class="muted cl-empty" hidden>${t('没有找到匹配的版本。', 'No matching releases.')}</p>`;
+    rail.innerHTML = `<div class="rail-line"></div>` + all.map(r =>
+      `<a href="#${anchor(r.ver)}" data-ver="${anchor(r.ver)}"><i></i><b>V${r.ver}</b><span>${r.date || ''}</span></a>`).join('');
+    const filter = () => {
+      const q = input.value.trim().toLowerCase();
+      let n = 0;
+      log.querySelectorAll('.rel-card').forEach(c => {
+        const hit = !q || q.split(/\s+/).every(w => c.dataset.search.includes(w.replace(/^v/, '')) || c.dataset.search.includes(w));
+        c.hidden = !hit; n += hit;
+        rail.querySelector(`[data-ver="${c.id}"]`).hidden = !hit;
+      });
+      log.querySelector('.cl-empty').hidden = n > 0;
+    };
+    input.oninput = () => { filter(); railScroll(); };
+    filter();
+    // 滚动时高亮时间轴里当前所在的版本
+    const setActive = id => rail.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.dataset.ver === id));
+    railScroll = () => {
+      // 当前版本：最后一张顶部已经滚过视口上方 140px 的卡片
+      let cur = null;
+      for (const c of log.querySelectorAll('.rel-card:not([hidden])')) { if (c.getBoundingClientRect().top <= 140 || !cur) cur = c; else break; }
+      if (cur) setActive(cur.id);
+    };
+    railScroll();
+    if (location.hash && !scrolledToHash) {
+      scrolledToHash = true;
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) { target.scrollIntoView(); setActive(target.id); }
     }
   }
 

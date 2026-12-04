@@ -2,12 +2,56 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
-## V1.10.0 (2026-12-04)
+## V1.2.0 (2026-12-04)
+- **Redesigned menu bar menu**: more compact and tidier. One row per feature — small icon, name, a one‑line status and a switch on the right (click elsewhere on the row to open its settings) — followed by Settings…, Check for Updates…, Changelog, About and Quit.
+- **Customizable menu**: Settings › General › “Menu Bar Menu” — choose which features appear in the menu, drag to reorder, restore defaults with one click. Unticked features stay out of the menu but work as usual in Settings.
+- **Check for updates and one‑click update**: checks quietly after launch and then once a day, or manually from the menu or the About page. When a new version is out the menu row reads “New version Vx.y · Update Now”. Updating shows progress: download → verify SHA‑256 → unzip → verify code signature and bundle id → Handy quits, the app is replaced (backed up first and restored automatically on failure) → Handy reopens. Settings and system permissions are kept. With no new version, or when version info can’t be fetched, you see “You’re up to date”; only a real network failure asks you to check your connection, and automatic checks never show errors.
+- **New menu bar hiding icon**: a downward double arrow while collapsed that turns into an upward double arrow when expanded.
+- **Tidier About page**: “Check for Updates…” sits right next to the version number, with automatic update checks, the changelog and the website grouped below. All update settings live on this page instead of being repeated under General.
+- Redesigned changelog page on the website: version timeline, overview, search, and one card per release.
+
+## V1.1.0 (2026-12-04)
+- **Markdown Quick Look in Finder**: select a .md file in Finder and press Space to see it fully rendered (headings, tables, task lists, code blocks, images from the same folder), styled like Handy’s Markdown window and following light/dark mode. You can turn it off in System Settings › General › Login Items & Extensions › Quick Look.
+- Markdown split editing now shows the preview on the left and the source on the right.
+- Handy can be set as the default app for .md files.
+
+## V1.0.0 (2026-12-04)
+The first public release: QuickShot, the privacy shield and Ad Killer merged into one menu bar app, plus a batch of new tools — 12 features in all, each of which can be turned on or off on its own; disabled features use no resources.
+- **Screenshot**: area / window capture, annotation tools, pin to desktop, customizable shortcut.
+- **Viewer**: open images with Handy by double‑clicking; browse the folder, zoom, rotate, pin, copy; supports HEIC, WebP, GIF, AVIF and more.
+- **Notch**: adds a black band to the top of your wallpaper so the notch blends into the menu bar, with optional rounded corners.
+- **Privacy Shield**: uses the camera to tell whether you’re looking at the screen and blurs it when you step away or someone looks over your shoulder; frames are analyzed on your Mac only, never saved or uploaded.
+- **Markdown**: reading plus source editing, outline, split live preview, autosave, search, PDF export.
+- **Right‑Click Menu**: in Finder, create new files (including blank Office files), copy paths, open in Terminal or an editor, cut and paste, favorite folders, show hidden files.
+- **Menu Bar Hiding**: tuck away menu bar icons you rarely use and rearrange them by dragging, even around the notch.
+- **Mouse**: smooth scrolling for mouse wheels and a separate scroll direction, with per‑app exceptions.
+- **Ad Killer**: automatically skips splash ads in a mirrored phone screen.
+- **Cleaner**: clear app caches, logs and developer caches, and fully uninstall apps with their leftovers.
+- **Clean Mode**: block the keyboard and trackpad with one click so you can wipe them.
+- **Settings window**: sidebar categories, a permissions overview, and a Resources page with live memory, CPU and energy use; accent color follows the system, light/dark switches automatically.
+
+---
+
+# History: internal development builds (folded into V1.0.0–V1.2.0 above; not shown on the website)
+
+### Internal V1.11.1 (2026-12-04)
+- **New menu bar hiding icon**: a downward double arrow while collapsed that turns into an upward double arrow when expanded (click again to collapse). The icon and wording in Settings were updated to match.
+- The bottom of the menu now simply reads “About” and “Quit”.
+- **Friendlier update checks**: with no new version you see “You’re up to date (Vx.y)”; if version info can’t be fetched (for example, the website hasn’t published it yet) that’s treated as “no update available” instead of showing “server returned 404”. Only a real network failure asks you to check your connection, and automatic checks never show errors.
+- Settings › General › Updates: a new “Website” row opens the Handy website in your browser.
+- Redesigned changelog page on the website: a sticky version timeline on the left (highlights the version you’re reading), an overview (first release, last update, number of releases), a search box (filter by version, feature or date), and one card per release with a one‑line summary, a numbered list and “Latest” / “Major” tags.
+
+### Internal V1.11.0 (2026-12-04)
+- **Redesigned menu bar menu**: more compact and tidier. One row per feature — small icon, name, a one‑line status and a switch on the right (click elsewhere on the row to open its settings) — followed by Settings…, Check for Updates…, Changelog, About and Quit. The “Quick Actions” section at the top is gone.
+- **Customizable menu**: Settings › General › “Menu Bar Menu” — choose which features appear in the menu, drag to reorder, restore defaults with one click. Unticked features stay out of the menu but work as usual in Settings.
+- **Check for updates and one‑click update**: checks quietly after launch and then once a day (can be turned off in Settings › General › Updates), or manually with “Check for Updates…”. When a new version is out the menu row reads “New version Vx.y · Update Now”. Updating shows progress: download → verify SHA‑256 → unzip → verify code signature and bundle id → Handy quits, the app is replaced (backed up first and restored automatically on failure) → Handy reopens. Settings and system permissions are kept.
+
+### Internal V1.10.0 (2026-12-04)
 - **Markdown Quick Look in Finder**: select a .md file in Finder and press Space to see it fully rendered (headings, tables, task lists, code blocks, images from the same folder), styled like Handy’s Markdown window and following light/dark mode. Implementation: the app bundles a sandboxed Quick Look preview extension (PlugIns/SuishouMarkdownPreview.appex) that runs the same marked parser in the system JavaScriptCore to produce HTML (Quick Look doesn’t run scripts, so rendering happens inside the extension). It is registered and enabled automatically on install. You can turn it off in System Settings › General › Login Items & Extensions › Quick Look.
 - Markdown split editing is now **preview on the left, source on the right**.
 - Handy is now the default app for .md files.
 
-## V1.9.0 (2026-12-04)
+### Internal V1.9.0 (2026-12-04)
 - **New module “Markdown”** (inspired by FloGravity’s Markdown, kept to lightweight reading + source editing): open by double‑clicking a .md file (after “Set as Default” in Settings), from “New / Open Markdown” and “Recent Markdown” in the menu bar’s Quick Actions, or by dropping a .md file onto the menu bar icon.
   - An outline on the left (click a heading to jump; the current section is highlighted while scrolling; ⌃⌘S toggles it) and three modes on the right: Read / Split (source and live preview with synced scrolling) / Source. ⌘E switches between reading and editing; double‑click text while reading to jump straight into editing at that spot.
   - GFM rendering: tables (with alignment), task lists, strikethrough, code blocks, quotes, local relative images; follows light/dark mode. As requested, no math or Mermaid.
@@ -20,7 +64,7 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
   - Resources: one WebKit rendering process per window, released on close; nothing is used while no document is open. The marked parser (MIT, about 42 KB) is bundled.
 - Shell: when the module is disabled, .md / text files dropped on the menu bar icon open in TextEdit (previously they always went to Preview).
 
-## V1.8.0 (2026-12-04)
+### Internal V1.8.0 (2026-12-04)
 - **New module “Right‑Click Menu”** (inspired by Super Right Click, covering the common actions): right‑click in Finder; items live in a “随手” submenu by default (or can sit directly in the context menu).
   - New file: Text, Markdown, RTF, Word, Excel, PPT (blank Office files are generated by Handy itself, no Office needed; WPS and iWork open them too); add any file as “My Template”. After creating, the file is selected in Finder and renaming starts (requires Accessibility), or it can open automatically instead; duplicates get a “ 2” suffix.
   - New Folder (also available with files selected), Copy Path (full path / file name / shell‑escaped path, one per line for multiple items).
@@ -30,10 +74,10 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
   - Every item can be turned off individually. The menu still shows when Handy isn’t running; choosing an item launches Handy and then runs it.
   - Implementation: the app bundles a Finder extension (PlugIns/SuishouRightClick.appex, which only draws the menu inside its sandbox); clicks are handed to Handy through a suishou:// link. The extension is enabled when the module is turned on and disabled when it is turned off.
 
-## V1.7.1 (2026-12-04)
+### Internal V1.7.1 (2026-12-04)
 - The long‑press time of Clean Mode’s “Exit” button in the top‑right corner is now 2 seconds instead of 1.5, so it’s harder to trigger by accident while wiping the trackpad; Settings and the exit instructions were updated to match.
 
-## V1.7.0 (2026-12-04)
+### Internal V1.7.0 (2026-12-04)
 - **New module “Clean Mode”** (inspired by FloGravity’s clean mode, simplified to manual entry only): the “Enter Clean Mode” button in Settings, or “Enter Clean Mode” under Quick Actions in the menu bar.
   - Every screen is covered with a dark backdrop: soft blue‑violet light drifts slowly and a light streak sweeps across every 7 seconds. In the center: a “Clean Mode” message, four keycaps for the exit shortcut (they light up when pressed), a progress bar, and an auto‑exit countdown.
   - Keyboard, clicks, right‑clicks, scroll wheel, trackpad gestures and media keys are all blocked; the pointer can still move.
@@ -41,10 +85,10 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
   - Requires Accessibility; without it, entering shows a prompt to grant access. No windows, event taps or timers exist while not cleaning.
   - Listed under the “System” group in the sidebar.
 
-## V1.6.1 (2026-12-04)
+### Internal V1.6.1 (2026-12-04)
 - The “Resource Usage” page is now view‑only: the per‑tool switches are gone; each row shows icon, name, cost and status (Running / Disabled / Camera on). Click any row to jump to that tool’s page and enable or disable it there. Text on the General and Resource pages was updated accordingly.
 
-## V1.6.0 (2026-12-04)
+### Internal V1.6.0 (2026-12-04)
 - **Privacy Shield fix: stopped working after long runs, and used a lot of power.** Face detection used to be recreated every frame, forcing the system to reload the model each time. That was power‑hungry (Handy sat at 20–30% CPU when idle) and, over time, exhausted the system’s machine‑learning engine, after which Vision failed every frame: the shield kept showing “0 faces” and never blurred (other apps’ recognition failed too). The detection session is now persistent and the model loads only once.
 - Added a fallback: if system face detection (Vision) keeps failing, Handy switches to Core Image’s classic face detector (which doesn’t use the ML engine and checks both eyes to judge whether you face the screen) and retries Vision every 2 minutes. If both fail it shows “Detection error” and neither judges nor blurs, so you’re never locked behind the blur. Live status shows which detector is in use.
 - Disabling the shield or pausing protection releases the model and detector.
@@ -54,11 +98,11 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
 - **Sidebar categories** (inspired by FloGravity): General / Resource Usage, then groups for Capture & Images, Privacy, Productivity and System; the sidebar scrolls.
 - The About page’s feature list is now a 4‑column grid, so it never overflows the window.
 
-## V1.4.1 (2026-12-04)
+### Internal V1.4.1 (2026-12-04)
 - **Accent color now follows the system (blue by default)**: the selected sidebar item, segmented controls, “Enabled” badges, sliders and buttons switched from teal to the system accent color and update immediately when you change it. The app icon is unchanged.
 - **Custom‑drawn switches** (same look and size as the system switch): always shown in the accent color when on. The system switch appeared gray in inactive windows, such as the Settings window opened at launch or menu bar menus, looking as if it were off. Supports clicking, dragging the knob, animation and accessibility (VoiceOver reads it as a switch).
 
-## V1.5.0 (2026-12-04)
+### Internal V1.5.0 (2026-12-04)
 - **New module “Cleaner”** (inspired by Pearcleaner / Mole / AppCleaner, doing just two things):
   - Junk cleanup: scans app caches (~/Library/Caches), logs and crash reports, and developer caches (Xcode DerivedData, simulator caches, iOS device support files, npm / pip / uv / Gradle / Cargo download caches) in one click, grouped by size; checked items go to the Trash. You can also empty the Trash (permanent, confirmed separately). Caches starting with com.apple are never touched; caches of running apps and iOS device support files are unchecked by default.
   - Uninstall apps: lists third‑party apps in Applications and ~/Applications (searchable, with sizes, running apps marked). For the selected app it searches 20+ fixed locations in ~/Library and /Library by bundle id (including the app’s login items, extensions and helpers) for preferences, caches, sandbox and group containers, saved state, launch agents and helpers. Matching by name only counts exact matches in Application Support / Caches / Logs; shared vendor folders don’t count, and files belonging to another installed app are skipped. Every item can be unchecked; everything goes to the Trash along with the app. Running apps are quit first, user launch agents are unloaded before moving, and files in /Library that can’t be moved prompt for an administrator password. Apple’s built‑in apps and Handy itself can’t be uninstalled.
@@ -69,7 +113,7 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
 - New permission: Full Disk Access (used by Cleaner to look in the Trash and find sandboxed data; it works without it but may miss some).
 - The image viewer no longer accepts dropped .app bundles (those go to Cleaner).
 
-## V1.4.0 (2026-12-04)
+### Internal V1.4.0 (2026-12-04)
 - **New module “Viewer”** (inspired by the viewing part of Picview, covering the essentials):
   - Opening: after Settings → Viewer → “Set as Default”, double‑clicking an image opens it in Handy (JPG, PNG, HEIC, WebP, GIF, TIFF, BMP, AVIF). Also “Open Image…” in the menu bar, dropping images or folders on the menu bar icon, or Open With → Handy (including PDF and SVG). “Restore Preview” is always available.
   - Window: opens at the image’s original size (scaled down to fit 85% of the screen), borderless with a frosted‑glass look. Traffic lights, side arrows and a bottom info bar (file name · position · pixel size · zoom) appear only when the pointer is over the window.
@@ -81,19 +125,19 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
   - When Viewer is disabled, double‑clicking images opens them in Preview.
 - When launched by “Open Image”, only the viewer window opens; Settings no longer pops up.
 
-## V1.2.1 (2026-12-04)
+### Internal V1.2.1 (2026-12-04)
 - Notch Hider: processed wallpapers keep the original color space (P3 wallpapers no longer look slightly washed out).
 - Notch Hider: wallpaper change detection now runs every 1.5 seconds instead of 4.
 - Notch Hider settings gained a “Notes” section: dynamic wallpapers become static, aerial wallpapers can’t be processed, the screen flashes briefly when switching, and wallpaper rotation stops. If the current wallpaper is dynamic, the status shows “Fixed as static”.
 
-## V1.3.1 (2026-12-04)
+### Internal V1.3.1 (2026-12-04)
 - **Menu bar menu reorganized** into three sections:
   - Quick Actions: one‑click actions — Screenshot (with its shortcut) and Show Folded Icons; “Close All Pins” appears only when pins exist, “Unblur for 30 Seconds” only while the privacy shield is blurring; the Ad Skipper submenu stays.
   - Tools: one row per tool (colored icon + name + current status + switch) to enable / disable it right from the menu; clicking elsewhere on the row opens its settings page. The privacy shield’s switch also controls “Guard Screen”.
   - Settings… (⌘,) and Quit (⌘Q).
 - Removed scattered toggles from the menu (privacy protection, mouse smoothing / reversing) and “Adjust Menu Bar Layout…”; they’re all in Settings.
 
-## V1.3.0 (2026-12-04)
+### Internal V1.3.0 (2026-12-04)
 - **New module “Mouse”** (replacing Mos, keeping only scrolling features):
   - Smooth scrolling: makes the mouse wheel as smooth as a trackpad; adjustable step, speed and duration (same algorithm as Mos), with one‑click reset to defaults.
   - Reverse direction: reverses scrolling for the mouse only while the trackpad keeps the system setting; vertical and horizontal smoothing and reversing can be set separately.
@@ -103,13 +147,13 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
   - Requires Accessibility; disabling the module removes the event tap.
 - Added “Smooth Mouse Scrolling” and “Reverse Mouse Scrolling” toggles to the menu bar menu.
 
-## V1.2.0 (2026-12-04)
+### Internal V1.2.0 (2026-12-04)
 - **New module “Notch Hider”** (replacing Liu Hai): adds a black band as tall as the menu bar to the top of your current wallpaper, so the menu bar turns pure black and the notch blends in.
   - Optional “Rounded Corners” (two inner corners below the band; small / medium / large) and “Only on MacBook display”.
   - Reprocesses automatically after wallpaper, Space or resolution changes; disabling the module restores the original wallpaper, while quitting Handy keeps the effect.
   - No windows, no continuous drawing, no permissions needed. The first time it’s enabled it adopts Liu Hai’s settings and uses its saved originals; if Liu Hai is running it shows a notice and offers to quit it.
 
-## V1.1.0 (2026-12-04)
+### Internal V1.1.0 (2026-12-04)
 - **New module “Menu Bar Folding”** (replacing Ice, keeping only folding and layout):
   - Adds a ‹ toggle and an invisible divider to the menu bar; icons left of the divider are folded off‑screen.
   - Click ‹ to show a small bar below the menu bar listing the folded icons (never hidden by the notch). Clicking an icon there temporarily returns it to the menu bar and opens it, then folds it back afterward (after 15 seconds by default, once its menu closes). Can also expand inside the menu bar instead. Right‑click ‹ for a quick menu.
@@ -118,7 +162,7 @@ English translation of CHANGELOG.md, used by the website. When adding a release 
   - Requires Screen Recording (to show icon images) and Accessibility (to move and click icons). Disabling the module removes the toggle and divider and shows every icon again.
 - Added “Show Folded Icons” and “Adjust Menu Bar Layout…” to the menu bar menu.
 
-## V1.0.0 (2026-12-04)
+### Internal V1.0.0 (2026-12-04)
 - **Three in one**: QuickShot, Privacy Shield and Ad Skipper merged into a single menu bar app, “随手” (Handy; bundle id com.link.suishou), using just one menu bar icon.
 - **Modular**: Screenshot, Privacy Shield and Ad Skipper are each a module with a shared interface (start/stop, menu items, settings page, required permissions); the shell handles only the menu bar, Settings window, permission overview and launch at login.
 - **Module switches**: Settings → General → Modules, or the switch at the top right of each module page. Disabled modules use no resources: Screenshot unregisters its hotkey and closes pins, Privacy Shield fully releases the camera, Ad Skipper stops scanning.

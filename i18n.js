@@ -36,7 +36,7 @@ window.HANDY_EN = {
  "右键菜单": "Right‑Click Menu",
  "访达右键直接新建Word、Excel、Markdown等文件，拷贝路径，在终端或编辑器里打开，剪切粘贴。": "Create Word, Excel, Markdown and other files from Finder’s context menu, copy paths, open in Terminal or your editor, and cut &amp; paste.",
  "菜单栏折叠": "Menu Bar Folding",
- "把不常用的菜单栏图标收起来，点‹再展开，带刘海的屏幕也不会挤。": "Tuck away menu bar icons you rarely use and reveal them with a click on ‹. No more crowding around the notch.",
+ "把不常用的菜单栏图标收起来，点双箭头再展开，带刘海的屏幕也不会挤。": "Tuck away menu bar icons you rarely use and reveal them with a click on the double arrow. No more crowding around the notch.",
  "鼠标": "Mouse",
  "普通鼠标的滚轮也能像触控板一样平滑滚动，滚动方向可以和触控板分开设置。": "Gives any mouse wheel trackpad‑smooth scrolling, with a scroll direction independent of the trackpad.",
  "广告消灭器": "Ad Skipper",
