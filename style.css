@@ -123,8 +123,10 @@ html[data-theme="auto"] .i-auto, html[data-theme="light"] .i-light, html[data-th
 .stats > div { padding: 10px; border-left: 1px solid var(--line); }
 .stats > div:first-child { border-left: 0; }
 .stats b { display: block; font: 600 46px/1.1 -apple-system, "SF Pro Display", sans-serif; letter-spacing: -.03em; }
-.stats b small { font-size: .45em; margin-left: 3px; color: var(--text-2); font-weight: 500; }
-.stats span { color: var(--text-2); font-size: 14px; }
+.stats b { color: var(--text); font-variant-numeric: tabular-nums; }
+.stats b span { color: inherit; font: inherit; }            /* 数字（如下载体积 1.4）和其他大数字同样式 */
+.stats b small { font-size: .42em; margin-left: .12em; color: var(--text); font-weight: 600; letter-spacing: 0; vertical-align: baseline; }
+.stats > div > span { display: block; margin-top: 2px; color: var(--text-2); font-size: 14px; }  /* 数字下面的说明 */
 
 /* ---------- 区块 ---------- */
 .section { padding: 120px 0; }
