@@ -2,6 +2,14 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.3.0 (2026-12-04)
+- **Feature management**: “Menu Bar Menu” in Settings › General is now “Features”, with one row per feature and two checkboxes:
+  - **Show in Settings**: untick it if you don’t need a feature — it’s turned off and releases all its resources, and it disappears from the sidebar (the group heading too, when the whole group is hidden), the Resources page and the menu. Tick it again to bring it back to the sidebar; it stays off until you turn it on.
+  - **Show in Menu**: whether the feature has a row in the menu bar menu; unavailable while the feature is hidden in Settings.
+  - Drag to reorder; “Restore Defaults” shows every feature again in the default order. Each change is confirmed with a short note under the list instead of a dialog.
+- **Contact us**: a new “Contact Us” item in the menu and a Contact section in Settings › About — email us directly, or open the website to scan the WeChat group QR code.
+- **Anonymous usage stats (your choice)**: on first launch (including the first launch after upgrading) Handy asks whether you’d like to help improve it; nothing is sent unless you agree. If you do, one record a day rides along with the update check: a random install ID (generated on your Mac, unrelated to your hardware), the app version, macOS version, chip architecture and which features are enabled. No personal information, files or screen content. Turn it off anytime in Settings › About › Updates; a failed send is silent and never affects the update check.
+
 ## V1.2.0 (2026-12-04)
 - **Redesigned menu bar menu**: more compact and tidier. One row per feature — small icon, name, a one‑line status and a switch on the right (click elsewhere on the row to open its settings) — followed by Settings…, Check for Updates…, Changelog, About and Quit.
 - **Customizable menu**: Settings › General › “Menu Bar Menu” — choose which features appear in the menu, drag to reorder, restore defaults with one click. Unticked features stay out of the menu but work as usual in Settings.

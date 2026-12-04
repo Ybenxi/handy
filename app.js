@@ -23,9 +23,9 @@
 
   const META = {
     zh: { title: '随手 — 一个菜单栏图标，装下十二个顺手的小工具',
-          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……全部在本机运行，不联网。' },
+          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……功能全部在本机运行，只在检查更新时联网。' },
     en: { title: 'Handy — Twelve handy tools in one menu bar icon',
-          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, cleanup and clean mode. Everything runs on your Mac, offline.' },
+          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, cleanup and clean mode. Everything runs on your Mac; it only goes online to check for updates.' },
   };
 
   function applyLang() {
@@ -76,7 +76,7 @@
 
   // ---------- 界面导览 ----------
   const pages = [
-    ['general',    '通用', 'General', '开机自启动、各项权限的授权状态，一页看完。', 'Launch at login and the status of every permission, on one page.'],
+    ['general',    '通用', 'General', '开机自启动、各项权限的授权状态，还有“功能管理”：决定哪些功能出现在设置和菜单里。', 'Launch at login, the status of every permission, and Features — choose which tools show up in Settings and in the menu.'],
     ['resources',  '资源占用', 'Resources', '随手自己的内存、CPU、唤醒次数和耗电等级，以及每个功能常驻时的开销。', 'Handy’s own memory, CPU, wakeups and energy impact, plus what each tool costs while on.'],
     ['capture',    '截图', 'Screenshot', '快捷键、截图后的动作、标注工具和钉图，都能按习惯调整。', 'Hotkeys, after‑capture actions, annotation tools and pins, all adjustable to your habits.'],
     ['viewer',     '看图', 'Viewer', '设为图片默认打开方式，滚轮翻页或缩放，同一个文件夹只开一个窗口。', 'Make it your default image app, flip or zoom with the wheel, one window per folder.'],
@@ -89,7 +89,7 @@
     ['adkiller',   '广告消灭器', 'Ad Skipper', '每个 App 一套跳过规则，智能模式会识别屏幕上的文字，下方是运行日志。', 'Skip rules per app; smart mode reads on‑screen text, with a live log below.'],
     ['cleaner',    '清理', 'Cleaner', '垃圾清理和彻底卸载，删除的文件都先进废纸篓。', 'Junk cleanup and full uninstall; everything goes to the Trash first.'],
     ['cleanmode',  '清洁模式', 'Clean Mode', '一键进入，可以设置自动退出时间，退出方法就写在页面里。', 'Enter with one click, set the auto‑exit time; how to exit is right on the page.'],
-    ['about',      '关于', 'About', '版本信息和全部功能一览。', 'Version info and an overview of every tool.'],
+    ['about',      '关于', 'About', '版本信息、全部功能一览、检查更新和匿名统计开关，还能直接联系我们。', 'Version info, an overview of every tool, updates and the anonymous‑stats switch, plus a way to reach us.'],
   ];
   const seg = document.getElementById('tourSeg');
   const tourImg = document.getElementById('tourImg');
@@ -269,6 +269,29 @@
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
       if (target) { target.scrollIntoView(); setActive(target.id); }
     }
+  }
+
+  // ---------- 访问统计（Cloudflare Web Analytics，不用 Cookie）与下载计数：site-config.js 里配了才启用 ----------
+  const CFG = window.HANDY_CONFIG || {};
+  if (CFG.cfToken) {
+    const sc = document.createElement('script');
+    sc.defer = true;
+    sc.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    sc.dataset.cfBeacon = JSON.stringify({ token: CFG.cfToken });
+    document.head.appendChild(sc);
+  }
+  const dl = document.getElementById('dlBtn');
+  if (dl && CFG.stats) dl.addEventListener('click', () => {
+    try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=' + (lang === 'en' ? 'download_en' : 'download')); } catch (e) {}
+  });
+
+  // ---------- 微信群二维码：点击放大 ----------
+  const qrBtn = document.getElementById('qrBtn'), qrZoom = document.getElementById('qrZoom');
+  if (qrBtn && qrZoom) {
+    const close = () => { qrZoom.hidden = true; };
+    qrBtn.addEventListener('click', () => { qrZoom.hidden = false; });
+    qrZoom.addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
 
   applyLang();
