@@ -2,6 +2,11 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.4.0 (2026-12-04)
+- **Disk image download**: the website now offers Handy-1.4.0.dmg. Open it and drag Handy onto Applications — that’s the whole install, and you can eject and delete the disk image right away. In‑app updates work as before.
+- **Move to Applications**: if you open Handy straight from Downloads or from the disk image, it asks once whether to move itself to Applications. Choose “Move to Applications” and Handy moves itself and relaunches, so nothing undeletable is left in Downloads; tick “Don’t ask again” to stop the prompt.
+- **Website**: now at suishou.icu (the old address redirects); the install section gains uninstall instructions — how to quit and delete Handy, and where its settings, data and permissions live if you want a thorough cleanup.
+
 ## V1.3.0 (2026-12-04)
 - **Feature management**: “Menu Bar Menu” in Settings › General is now “Features”, with one row per feature and two checkboxes:
   - **Show in Settings**: untick it if you don’t need a feature — it’s turned off and releases all its resources, and it disappears from the sidebar (the group heading too, when the whole group is hidden), the Resources page and the menu. Tick it again to bring it back to the sidebar; it stays off until you turn it on.

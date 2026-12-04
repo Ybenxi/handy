@@ -7,7 +7,7 @@
 <meta name="description" content="随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……功能全部在本机运行，只在检查更新时联网。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="style.css?v=3735bdcf">
+<link rel="stylesheet" href="style.css?v=b22c521b">
 </head>
 <body>
 
@@ -281,8 +281,8 @@
     <ol class="steps reveal">
       <li>
         <span class="step-n">1</span>
-        <h4>下载并解压</h4>
-        <p>下载 <code data-zipname>Handy-1.3.0.zip</code>，双击解压，把“随手.app”拖进“应用程序”文件夹。</p>
+        <h4>下载并拖进“应用程序”</h4>
+        <p>下载 <code data-zipname>Handy-1.4.0.dmg</code>，双击打开，把“随手”拖到旁边的“应用程序”文件夹，再推出安装盘。随手免安装，拖进去就能用。</p>
       </li>
       <li>
         <span class="step-n">2</span>
@@ -301,6 +301,29 @@
       <summary>熟悉终端？也可以用一行命令放行</summary>
       <pre><code>xattr -dr com.apple.quarantine /Applications/随手.app</code></pre>
       <p>这行命令会去掉下载时系统加上的“隔离”标记，效果和上面的“仍要打开”一样。</p>
+    </details>
+    <details class="perm-wrap uninstall reveal">
+      <summary class="perm-sum"><span class="un-head"><b>不想用了？这样卸载</b><span>随手免安装，退出后把它拖到废纸篓就行</span></span><span class="perm-more"><span class="c">查看卸载步骤</span><span class="o">收起</span><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></span></summary>
+      <div class="un-body">
+        <ol class="un-steps">
+          <li><b>先退出随手。</b>点菜单栏里的随手图标，选最下面的“退出”。随手还在运行时，访达会提示“无法移到废纸篓”。</li>
+          <li><b>把 App 拖到废纸篓。</b>在“应用程序”文件夹里把“随手”拖到废纸篓。右键菜单和 Markdown 空格预览这两个扩展装在 App 里面，会跟着一起删掉；如果访达右键里还留着随手的菜单，重新开启访达或注销再登录就好。</li>
+        </ol>
+        <h4 class="un-sub">想清理得更彻底（可选）</h4>
+        <p>删 App 之前：用过“刘海美化”的，先在随手里把它关掉，会自动换回原来的壁纸；开过“开机自启动”的，也可以先关掉。设成默认打开方式的看图和 Markdown，删掉后系统会改用别的 App 打开。</p>
+        <p>随手的设置和数据在下面这些位置，删掉 App 后可以一起移到废纸篓（在访达里按 ⇧⌘G，粘贴路径前往）：</p>
+        <pre><code>~/Library/Preferences/com.link.suishou.plist
+~/Library/Application Support/随手
+~/Library/Caches/com.link.suishou
+~/Library/HTTPStorages/com.link.suishou
+~/Library/WebKit/com.link.suishou
+~/Library/Logs/随手
+~/Library/Logs/AdKiller-*.txt
+~/Library/Containers/com.link.suishou.rightclick
+~/Library/Containers/com.link.suishou.mdpreview</code></pre>
+        <p>“文稿/随手 Markdown”里是你用随手新建的 Markdown 文档，请按需保留。</p>
+        <p>授权记录：打开“系统设置 › 隐私与安全性”，在“屏幕录制”“辅助功能”“摄像头”“完全磁盘访问”里选中“随手”，点“−”移除；也可以在终端运行 <code>tccutil reset All com.link.suishou</code> 一次清掉。</p>
+      </div>
     </details>
   </div>
 </section>
@@ -355,7 +378,7 @@
       <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
       下载随手 <span class="ver" data-version>V1.10.0</span>
     </a>
-    <p class="fine"><span data-zipname>Handy-1.3.0.zip</span> · <span data-size>1.5 MB</span> · macOS 14+ · Apple 芯片</p>
+    <p class="fine"><span data-zipname>Handy-1.4.0.dmg</span> · <span data-size>1.5 MB</span> · macOS 14+ · Apple 芯片</p>
     <p class="fine sha">SHA-256 <code id="sha">—</code></p>
   </div>
 </section>
@@ -371,7 +394,7 @@
 
 <script src="assets/marked.min.js"></script>
 <script src="site-config.js?v=4a99abe8"></script>
-<script src="i18n.js?v=d6164d49"></script>
-<script src="app.js?v=5c1a5162"></script>
+<script src="i18n.js?v=826adbfa"></script>
+<script src="app.js?v=567d5459"></script>
 </body>
 </html>

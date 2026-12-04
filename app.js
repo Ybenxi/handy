@@ -129,7 +129,7 @@
   const fmtSize = b => (b / 1048576).toFixed(1);
   function fillMeta() {
     if (info.ver) {
-      const zip = `Handy-${info.ver}.zip`;
+      const zip = `Handy-${info.ver}.dmg`;
       document.querySelectorAll('[data-version]').forEach(e => e.textContent = 'V' + info.ver);
       document.querySelectorAll('[data-zipname]').forEach(e => e.textContent = zip);
       // 部署到 GitHub Pages 时安装包放在 Releases（site-config.js 里写 repo）；本地预览用 downloads/
@@ -148,7 +148,7 @@
   Promise.all([get('VERSION'), get('downloads/size')]).then(async ([ver, size]) => {
     info.ver = ver && ver.trim() || null;
     info.size = size && +size > 0 ? +size : null;
-    if (info.ver) info.sha = ((await get(`downloads/Handy-${info.ver}.zip.sha256`)) || '').trim() || null;
+    if (info.ver) info.sha = ((await get(`downloads/Handy-${info.ver}.dmg.sha256`)) || '').trim() || null;
     fillMeta();
   });
 
