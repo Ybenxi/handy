@@ -9,6 +9,7 @@
   let lang = savedLang === 'zh' || savedLang === 'en' ? savedLang
            : ((navigator.languages || [navigator.language]).some(l => /^zh/i.test(l)) ? 'zh' : 'en');
   const t = (zh, en) => lang === 'en' ? en : zh;
+  const IS_CHANGELOG = root.dataset.page === 'changelog';
 
   // 页面里的中文文案（HTML 原文）先记下来；英文从 i18n.js 按键取
   const SEL = 'h1,h2,h3,h4,p,li,summary,a,button,.perm-name,.perm-who,.perm-why,.stats > div > span';
@@ -29,7 +30,7 @@
 
   function applyLang() {
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
-    document.title = META[lang].title;
+    document.title = IS_CHANGELOG ? t('更新日志 — Handy 随手', 'Changelog — Handy') : META[lang].title;
     document.querySelector('meta[name="description"]').content = META[lang].desc;
     texts.forEach(x => { x.el.innerHTML = lang === 'en' && x.key in EN ? EN[x.key] : x.zh; });
     const lb = document.getElementById('langBtn');
@@ -37,7 +38,8 @@
     lb.title = lb.ariaLabel = lang === 'en' ? '切换到中文' : 'Switch to English';
     const tb = document.getElementById('themeBtn');
     tb.title = tb.ariaLabel = t('切换深浅色', 'Toggle appearance');
-    document.querySelector('.hero-icon').alt = t('Handy 图标', 'Handy icon');
+    const hi = document.querySelector('.hero-icon');
+    if (hi) hi.alt = t('Handy 图标', 'Handy icon');
     buildTour();
     fillMeta();
     loadChangelog();
@@ -93,6 +95,7 @@
   const tourCap = document.getElementById('tourCap');
   let tourIdx = 2;
   function buildTour() {
+    if (!seg) return;
     seg.innerHTML = '';
     pages.forEach((p, idx) => {
       const b = document.createElement('button');
@@ -118,7 +121,7 @@
       tourCap.textContent = t(p[3], p[4]);
     }, 160);
   }
-  window.addEventListener('load', () => setTimeout(() => pages.forEach(([n]) => { new Image().src = shotURL(n); }), 800));
+  if (seg) window.addEventListener('load', () => setTimeout(() => pages.forEach(([n]) => { new Image().src = shotURL(n); }), 800));
 
   // ---------- 版本、大小、校验值（切换语言后要重新填） ----------
   const info = { ver: null, size: null, sha: null };
@@ -130,13 +133,15 @@
       document.querySelectorAll('[data-zipname]').forEach(e => e.textContent = zip);
       // 部署到 GitHub Pages 时安装包放在 Releases（site-config.js 里写 repo）；本地预览用 downloads/
       const repo = (window.HANDY_CONFIG || {}).repo;
-      document.getElementById('dlBtn').href = repo ? `https://github.com/${repo}/releases/download/v${info.ver}/${zip}` : `downloads/${zip}`;
+      const dl = document.getElementById('dlBtn');
+      if (dl) dl.href = repo ? `https://github.com/${repo}/releases/download/v${info.ver}/${zip}` : `downloads/${zip}`;
     }
     if (info.size) {
       document.querySelectorAll('[data-size]').forEach(e => e.textContent = fmtSize(info.size) + ' MB');
       document.querySelectorAll('[data-size-short]').forEach(e => e.textContent = fmtSize(info.size));
     }
-    if (info.sha) document.getElementById('sha').textContent = info.sha;
+    const sha = document.getElementById('sha');
+    if (info.sha && sha) sha.textContent = info.sha;
   }
   const get = u => fetch(u).then(r => r.ok ? r.text() : null).catch(() => null);
   Promise.all([get('VERSION'), get('downloads/size')]).then(async ([ver, size]) => {
@@ -147,10 +152,11 @@
   });
 
   // ---------- 更新日志：只取随手自己的版本（“---” 之前），按 “## Vx.y.z (日期)” 拆开 ----------
-  const SHOW = 1;   // 默认只露出最新一版，其余点按钮展开
+  // 主页只放最新一版和“查看全部”链接；changelog.html 放全部版本，每版带锚点 #v1-10-0
   const logCache = {};
   let logToken = 0;
   function loadChangelog() {
+    if (!document.getElementById('log')) return;
     const my = ++logToken;
     const file = lang === 'en' ? 'CHANGELOG.en.md' : 'CHANGELOG.md';
     (logCache[file] ? Promise.resolve(logCache[file]) : fetch(file).then(r => { if (!r.ok) throw 0; return r.text(); }))
@@ -158,38 +164,40 @@
       .catch(() => { if (my === logToken) document.getElementById('log').innerHTML =
         `<p class="muted">${t('更新日志需要通过本地服务器打开页面才能载入。', 'The changelog loads when the page is served over HTTP.')}</p>`; });
   }
+  const anchor = v => 'v' + v.replace(/\./g, '-');
+  let scrolledToHash = false;
   function renderLog(md) {
     const log = document.getElementById('log');
-    const parts = md.split(/\n---\n/)[0].split(/^## /m).slice(1);
-    log.innerHTML = '';
-    parts.forEach((part, i) => {
+    const all = md.split(/\n---\n/)[0].split(/^## /m).slice(1).map(part => {
       const nl = part.indexOf('\n');
       const head = part.slice(0, nl).trim();
-      const body = part.slice(nl + 1).trim();
       const m = head.match(/^V?([\d.]+)\s*(?:[(（]([^)）]+)[)）])?/);
+      return { ver: m ? m[1] : head, date: m && m[2], body: part.slice(nl + 1).trim() };
+    });
+    const list = IS_CHANGELOG ? all : all.slice(0, 1);
+    log.innerHTML = '';
+    list.forEach((r, i) => {
       const el = document.createElement('article');
-      el.className = 'release' + (i >= SHOW ? ' hidden' : '');
+      el.className = 'release';
+      if (IS_CHANGELOG) el.id = anchor(r.ver);
+      const href = (IS_CHANGELOG ? '' : 'changelog.html') + '#' + anchor(r.ver);
       el.innerHTML = `
         <div class="rel-meta">
-          <div class="rel-ver">${m ? 'V' + m[1] : head}</div>
-          ${m && m[2] ? `<div class="rel-date">${m[2]}</div>` : ''}
+          <div class="rel-ver"><a href="${href}">V${r.ver}</a></div>
+          ${r.date ? `<div class="rel-date">${r.date}</div>` : ''}
           ${i === 0 ? `<span class="rel-tag">${t('最新', 'Latest')}</span>` : ''}
         </div>
-        <div class="rel-body">${window.marked ? marked.parse(body) : `<pre>${body}</pre>`}</div>`;
+        <div class="rel-body">${window.marked ? marked.parse(r.body) : `<pre>${r.body}</pre>`}</div>`;
       log.appendChild(el);
     });
-    const more = document.getElementById('logMore');
-    let open = false;
-    const label = () => more.textContent = open ? t('收起', 'Show less')
-      : t(`查看全部更新日志（${parts.length} 个版本）`, `View full changelog (${parts.length} versions)`);
-    more.hidden = parts.length <= SHOW;
-    label();
-    more.onclick = () => {
-      open = !open;
-      log.querySelectorAll('.release').forEach((e, i) => e.classList.toggle('hidden', !open && i >= SHOW));
-      label();
-      if (!open) document.getElementById('changelog').scrollIntoView({ behavior: 'smooth' });
-    };
+    const idx = document.getElementById('clIndex');
+    if (idx) idx.innerHTML = all.map(r => `<a href="#${anchor(r.ver)}">V${r.ver}</a>`).join('');
+    // 带锚点打开子页面时，内容渲染好后再定位
+    if (IS_CHANGELOG && location.hash && !scrolledToHash) {
+      scrolledToHash = true;
+      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target) target.scrollIntoView();
+    }
   }
 
   applyLang();

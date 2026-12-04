@@ -326,3 +326,19 @@ html[lang="en"] .hero h1 { letter-spacing: -.035em; }
 .release.hidden { display: none; }
 .log-more .btn-ghost { font-size: 14px; padding: 8px 18px; }
 .section { padding: 104px 0; }
+
+/* 更新日志子页面（changelog.html） */
+.nav-links a[aria-current="page"] { color: var(--text); }
+.cl-page { padding: 56px 0 120px; }
+.back { display: inline-block; font-size: 15px; margin-bottom: 40px; }
+.cl-head { margin-bottom: 36px; }
+.cl-head h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.1; font-weight: 700; }
+.cl-head .sub { margin: 16px 0 0; }
+.cl-index { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 40px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.cl-index a { font-size: 13px; color: var(--text-2); border: 1px solid var(--line); padding: 4px 12px; border-radius: 99px; transition: color .2s, border-color .2s, background .2s; }
+.cl-index a:hover { color: var(--accent); border-color: var(--accent); }
+.log-full .release { padding: 48px 0; scroll-margin-top: 70px; }
+.log-full .release:first-child { border-top: 0; }
+.rel-ver a { color: var(--text); }
+.rel-ver a:hover { color: var(--accent); }
+.release:target .rel-ver a { color: var(--accent); }
