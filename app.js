@@ -14,7 +14,7 @@
   // 页面里的中文文案（HTML 原文）先记下来；英文从 i18n.js 按键取
   const SEL = 'h1,h2,h3,h4,p,li,summary,a,button,.perm-name,.perm-who,.perm-why,.stats > div > span';
   const cjk = /[一-鿿]/;
-  const cand = [...document.querySelectorAll(SEL)].filter(e => !e.closest('#log,#tourSeg,#tourCap,[data-noi18n]') && cjk.test(e.innerHTML));
+  const cand = [...document.querySelectorAll(SEL)].filter(e => !e.closest('#log,#tourSeg,#tourCap,[data-noi18n],.brand') && cjk.test(e.innerHTML));
   const candSet = new Set(cand);
   const texts = cand.filter(e => { for (let p = e.parentElement; p; p = p.parentElement) if (candSet.has(p)) return false; return true; })
     .map(el => ({ el, zh: el.innerHTML, key: el.textContent.replace(/[\s0-9.]/g, '') }));
@@ -22,24 +22,25 @@
   if (missing.length) console.warn('[i18n] 缺英文：', missing);
 
   const META = {
-    zh: { title: 'Handy 随手 — 一个菜单栏图标，装下十二个顺手的小工具',
-          desc: 'Handy（随手）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……全部在本机运行，不联网。' },
+    zh: { title: '随手 — 一个菜单栏图标，装下十二个顺手的小工具',
+          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……全部在本机运行，不联网。' },
     en: { title: 'Handy — Twelve handy tools in one menu bar icon',
           desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, cleanup and clean mode. Everything runs on your Mac, offline.' },
   };
 
   function applyLang() {
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
-    document.title = IS_CHANGELOG ? t('更新日志 — Handy 随手', 'Changelog — Handy') : META[lang].title;
+    document.title = IS_CHANGELOG ? t('更新日志 — 随手', 'Changelog — Handy') : META[lang].title;
     document.querySelector('meta[name="description"]').content = META[lang].desc;
     texts.forEach(x => { x.el.innerHTML = lang === 'en' && x.key in EN ? EN[x.key] : x.zh; });
+    document.querySelectorAll('[data-brand]').forEach(e => { e.textContent = t('随手', 'Handy'); });
     const lb = document.getElementById('langBtn');
     lb.textContent = lang === 'en' ? '中文' : 'EN';
     lb.title = lb.ariaLabel = lang === 'en' ? '切换到中文' : 'Switch to English';
     const tb = document.getElementById('themeBtn');
     tb.title = tb.ariaLabel = t('切换深浅色', 'Toggle appearance');
     const hi = document.querySelector('.hero-icon');
-    if (hi) hi.alt = t('Handy 图标', 'Handy icon');
+    if (hi) hi.alt = t('随手图标', 'Handy icon');
     buildTour();
     fillMeta();
     loadChangelog();
@@ -105,7 +106,7 @@
       seg.appendChild(b);
     });
     tourCap.textContent = t(pages[tourIdx][3], pages[tourIdx][4]);
-    tourImg.alt = t('Handy 设置窗口：', 'Handy settings: ') + t(pages[tourIdx][1], pages[tourIdx][2]);
+    tourImg.alt = t('随手设置窗口：', 'Handy settings: ') + t(pages[tourIdx][1], pages[tourIdx][2]);
   }
   function select(idx) {
     tourIdx = idx;
@@ -115,7 +116,7 @@
     tourImg.classList.add('fading');
     setTimeout(() => {
       tourImg.dataset.shot = p[0];
-      tourImg.alt = t('Handy 设置窗口：', 'Handy settings: ') + t(p[1], p[2]);
+      tourImg.alt = t('随手设置窗口：', 'Handy settings: ') + t(p[1], p[2]);
       tourImg.onload = () => tourImg.classList.remove('fading');
       tourImg.src = shotURL(p[0]);
       tourCap.textContent = t(p[3], p[4]);
