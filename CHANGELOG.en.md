@@ -2,6 +2,28 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.6.0 (2026-12-05)
+- **Network speed in the menu bar**: in Settings › Menu Bar › Network Speed, turn on “Show network speed in the menu bar” and live upload/download speeds appear to the right of the double arrow, refreshed every second. Speeds are shown as whole numbers. Choose two small lines (upload and download) or one larger line (download only); ⌘‑drag to move it, click it to open Activity Monitor. Only Wi‑Fi, Ethernet and hotspot traffic is counted, so VPN traffic isn’t counted twice.
+- **Diagnostics**: a new Diagnostics group in Settings › About:
+  - **Copy Diagnostic Info**: version, diagnostic ID, macOS, Mac model, chip, memory, disk, install location, enabled features and permissions — copy and paste it to us.
+  - **Export Diagnostic Bundle**: diagnostic info, settings (file paths removed), the run log and recent crash reports, zipped onto your Desktop.
+  - **Clear Diagnostic Data**: clears the run log only; settings and content are untouched.
+  - Handy now keeps a small run log (launches, features turned on/off, update-check errors — never file names or content) to help track down individual problems.
+- **Contact us** is now a single button that opens the WeChat group QR code on the website (enlarged automatically); the email address is shown next to it, so the “Email” button is gone. Also fixed the website opening at the wrong spot.
+- **Anonymous usage stats**: no more first-run prompt — stats are sent with the update check by default (once a day, and whenever you check manually), with a bit more detail: Mac model, language, each feature’s settings (switches and numbers only) and how often each feature is used, so we can see which features and settings matter most. No text, file names, screenshots or screen content. Turn off “Help improve Handy” in Settings › About › Privacy; if you previously chose “Don’t Allow”, nothing is sent.
+- Settings › About is reorganized into Updates, Privacy, Support and Diagnostics, with less explanatory clutter.
+- **Ad Skipper**:
+  - The old mode is gone. Soda Music is now a single “Soda Music / Start” row that always uses smart recognition, with short instructions at the bottom (for Soda Music phone mirroring only).
+  - New **Auto Clicker** tab: up to 3 points, any of which can be switched on or off; “Read mouse in 3 s” fills a point in for you. Each point has its own “wait before clicking” time, plus a loop count (0 = loop forever). One loop = “wait → click” for each enabled point in turn — e.g. only point 1 with a 30‑second wait clicks it every 30 seconds. Points from the old mode carry over.
+- **New installs hide** Ad Skipper, Viewer and Mouse by default; turn them on in Settings › General. Existing setups are unchanged.
+- Cleaner › Safety rules are now plain text instead of looking like clickable rows.
+
+## V1.5.0 (2026-12-05)
+- **Cleaner · One-click emptying**: two new buttons at the top of Settings › Cleaner:
+  - **Empty Trash…**: first tells you how many items are in the Trash, how big they are and how much space you’ll get back, and only deletes them permanently once you confirm (Trash folders on external drives included). Without Full Disk Access Handy can’t see sizes, so it asks Finder for the item count and lets Finder empty the Trash.
+  - **Clear Clipboard…**: first shows what’s on the clipboard — some text (the first 24 characters), an image (dimensions and size) or copied files (only the copy is cleared, the files stay put); passwords copied from a password manager show only their length, never their content. Cleared once you confirm.
+  - Both rows in Settings show live status (“how many items” / “what’s on the clipboard”) and “Emptied” right after you clear.
+
 ## V1.4.0 (2026-12-04)
 - **Disk image download**: the website now offers Handy-1.4.0.dmg. Open it and drag Handy onto Applications — that’s the whole install, and you can eject and delete the disk image right away. In‑app updates work as before.
 - **Move to Applications**: if you open Handy straight from Downloads or from the disk image, it asks once whether to move itself to Applications. Choose “Move to Applications” and Handy moves itself and relaunches, so nothing undeletable is left in Downloads; tick “Don’t ask again” to stop the prompt.

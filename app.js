@@ -294,6 +294,27 @@
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   }
 
+  // ---------- 首页带锚点打开（App 里“联系我们”跳 #wechat）----------
+  // 更新日志、截图是后加载的，会把位置往下推：内容加载完之前持续对齐，用户一滚动就停；#wechat 顺便放大二维码
+  if (!IS_CHANGELOG && location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = document.getElementById(id);
+    if (target) {
+      let stop = false;
+      const align = () => { if (!stop) target.scrollIntoView({ block: id === 'wechat' ? 'center' : 'start', behavior: 'instant' }); };
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => addEventListener(ev, () => { stop = true; }, { once: true, passive: true }));
+      requestAnimationFrame(align);
+      addEventListener('load', align);
+      document.querySelectorAll('img').forEach(img => { if (!img.complete) img.addEventListener('load', align, { once: true }); });
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(align);
+        ro.observe(document.body);
+        setTimeout(() => ro.disconnect(), 4000);
+      }
+      if (id === 'wechat' && qrZoom) setTimeout(() => { if (!stop) qrZoom.hidden = false; }, 700);
+    }
+  }
+
   applyLang();
 
   // ---------- 导航阴影、渐显 ----------
