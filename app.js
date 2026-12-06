@@ -138,6 +138,10 @@
       const repo = (window.HANDY_CONFIG || {}).repo;
       const dl = document.getElementById('dlBtn');
       if (dl) dl.href = repo ? `https://github.com/${repo}/releases/download/v${info.ver}/${zip}` : `downloads/${zip}`;
+      // 国内下载：腾讯云 COS（site-config.js 里写 cn，发布时 deploy.sh 同步上传）
+      const cn = (window.HANDY_CONFIG || {}).cn;
+      const dlCn = document.getElementById('dlCnBtn');
+      if (dlCn && cn) dlCn.href = `${cn.replace(/\/$/, '')}/downloads/${zip}`;
     }
     if (info.size) {
       document.querySelectorAll('[data-size]').forEach(e => e.textContent = fmtSize(info.size) + ' MB');

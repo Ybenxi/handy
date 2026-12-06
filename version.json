@@ -1,12 +1,16 @@
 {
-  "version": "1.7.1",
-  "build": 10701,
-  "url": "https://github.com/Ybenxi/handy/releases/download/v1.7.1/Handy-1.7.1.zip",
-  "sha256": "4be06c0b4813edb433147c4d21fd361366b9c97ec0d516868c32e0f613f585ce",
-  "size": 1598648,
+  "version": "1.7.2",
+  "build": 10702,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.2.zip",
+  "mirrors": [
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.2.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.7.2/Handy-1.7.2.zip"
+  ],
+  "sha256": "3a2f9114feacdd5c396faf585b391518d7ea430fe09e20b33b039a826edea844",
+  "size": 1601082,
   "minimumSystemVersion": "14.0",
-  "notes": "修复部分电脑上打开就闪退等问题，使用更稳定。",
-  "notes_en": "Fixes a crash at launch on some Macs and improves stability.",
+  "notes": "国内下载更新和键盘音色更快、更稳定。",
+  "notes_en": "Faster, more reliable updates and typing-sound downloads in mainland China.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }

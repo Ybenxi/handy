@@ -2,6 +2,11 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.7.2 (2026-12-06)
+<!-- summary: Faster, more reliable updates and typing-sound downloads in mainland China. -->
+- Update checks, app updates and typing-sound downloads now try a server in mainland China (Tencent Cloud) first, so users there no longer see frequent update or download failures.
+- If one route can’t be reached, returns an error or fails verification, Handy automatically retries over another route (GitHub) — no manual retry needed.
+
 ## V1.7.1 (2026-12-06)
 <!-- summary: Fixes a crash at launch on some Macs and improves stability. -->
 - Fixed Handy crashing right after launch on some Macs: with iPhone Continuity Camera or certain external cameras (fixed 60 fps only), Privacy Shield set an unsupported camera frame rate. If you turned Privacy Shield off because of this, you can turn it back on after updating.
