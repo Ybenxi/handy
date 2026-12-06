@@ -2,6 +2,23 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.7.0 (2026-12-06)
+- **Keyboard · Typing Sounds** (new, off by default — turn it on in Settings › Keyboard): mechanical keyboard sounds as you type — satisfying and relaxing.
+  - Handy ships with no sounds: pick one of 10 sets — EG Oreo, Cherry MX Blue / Brown / Red / Black (ABS and PBT keycaps), EG Crystal Purple and Topre Purple Hybrid — and click Download (lossless, about 0.5–1 MB each). Downloaded sets can be previewed and deleted one by one or all at once.
+  - **Harder press, louder sound**: on Apple silicon MacBooks, typing on the built-in keyboard reads the chassis vibration to judge how hard you press — soft presses are quiet and muffled, hard ones loud and crisp — and calibrates itself to your recent typing. Sensitivity is adjustable, and the settings page shows your last press strength. Desktop Macs and external keyboards vary slightly with typing rhythm instead.
+  - Adjustable volume, optional key-release sound and slight pitch variation; choose apps where it stays silent (meetings, recording, games).
+  - It only listens to keys and never changes them; held keys don’t repeat the sound; nothing plays while you type a password.
+  - Uses no resources when off; when on, audio starts only while you type (stops after 30 s) and so does the sensor (stops after 15 s). Recordings from the open-source Mechvibes project (MIT).
+- **Window Switcher** (new, hidden by default — turn it on in Settings › General › Manage Features): ⌘Tab becomes Handy’s window switcher, with one thumbnail per window, so you switch windows rather than apps.
+  - Hold ⌘ and press Tab to move forward, add ⇧ to go back; arrow keys and the mouse work too. Release ⌘ to switch, Esc to cancel.
+  - Hover a card for four buttons in its top-left corner — purple quits the app, red closes, yellow minimizes, green goes full screen — acting on that window directly. While the switcher is open, Q quits the selected app; a hint line at the bottom of the switcher says so.
+  - Windows only: windows on every desktop (including full-screen apps and other Stage Manager groups) plus minimized ones, most recently used first. Thumbnails share one height with widths following each window’s shape, titles on top. Windows on other desktops can’t be captured, so they show the app icon.
+  - Thumbnails are captured only when you press ⌘Tab and released as soon as the switcher closes. Needs Accessibility and Screen Recording.
+  - Turning the feature off or quitting Handy restores the system ⌘Tab immediately; it’s also handed back to the system while you type a password.
+  - The settings page shows an illustration, so you can see what changes before turning it on.
+- Permissions at the top of each feature page (Screen Recording, Accessibility, Camera, Full Disk Access) are now small pills under the description instead of separate rows, side by side when there are several; an orange pill means not yet granted — click it to go to General and grant it.
+- Fixed the Notch settings page sometimes showing a blank preview.
+
 ## V1.6.0 (2026-12-05)
 - **Network speed in the menu bar**: in Settings › Menu Bar › Network Speed, turn on “Show network speed in the menu bar” and live upload/download speeds appear to the right of the double arrow, refreshed every second. Speeds are shown as whole numbers. Choose two small lines (upload and download) or one larger line (download only); ⌘‑drag to move it, click it to open Activity Monitor. Only Wi‑Fi, Ethernet and hotspot traffic is counted, so VPN traffic isn’t counted twice.
 - **Diagnostics**: a new Diagnostics group in Settings › About:

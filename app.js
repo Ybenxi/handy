@@ -22,10 +22,10 @@
   if (missing.length) console.warn('[i18n] 缺英文：', missing);
 
   const META = {
-    zh: { title: '随手 — 一个菜单栏图标，装下十二个顺手的小工具',
-          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……功能全部在本机运行，只在检查更新时联网。' },
-    en: { title: 'Handy — Twelve handy tools in one menu bar icon',
-          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, cleanup and clean mode. Everything runs on your Mac; it only goes online to check for updates.' },
+    zh: { title: '随手 — 一个菜单栏图标，装下十四个顺手的小工具',
+          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、窗口切换、打字音效、清理、清洁模式……功能全部在本机运行，只在检查更新时联网。' },
+    en: { title: 'Handy — Fourteen handy tools in one menu bar icon',
+          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, window switcher, typing sounds, cleanup and clean mode. Everything runs on your Mac; it only goes online to check for updates.' },
   };
 
   function applyLang() {
@@ -85,7 +85,9 @@
     ['markdown',   'Markdown', 'Markdown', '设成 .md 的默认打开方式，选择阅读或编辑布局、字号和自动保存。', 'Set it as the default for .md, choose read or edit layout, font size and autosave.'],
     ['rightclick', '右键菜单', 'Right‑Click', '访达右键里每一项都能单独开关，还可以加自己的模板和常用目录。', 'Toggle every Finder menu item, and add your own templates and favorite folders.'],
     ['menubar',    '菜单栏折叠', 'Menu Bar', '拖动图标，在“显示”和“折叠”两栏之间调整。', 'Drag icons between the “Shown” and “Folded” rows.'],
+    ['switcher',   '窗口切换', 'Switcher', '打开前先看示意图；⌘Tab 按窗口切换，缩略图只在按下时截取。', 'See an illustration before turning it on; ⌘Tab switches by window, with thumbnails captured only while it’s open.'],
     ['mouse',      '鼠标', 'Mouse', '平滑滚动、单独翻转方向，步长和速度按手感调。', 'Smooth scrolling, independent direction, step and speed tuned to taste.'],
+    ['keyboard',   '键盘', 'Keyboard', '十套机械键盘音色按需下载、试听，力度感应和音量都能调，还能设置哪些应用不出声。', 'Ten mechanical keyboard sound sets to download and preview, adjustable force sensing and volume, and apps where it stays silent.'],
     ['adkiller',   '广告消灭器', 'Ad Skipper', '每个 App 一套跳过规则，智能模式会识别屏幕上的文字，下方是运行日志。', 'Skip rules per app; smart mode reads on‑screen text, with a live log below.'],
     ['cleaner',    '清理', 'Cleaner', '垃圾清理和彻底卸载，删除的文件都先进废纸篓。', 'Junk cleanup and full uninstall; everything goes to the Trash first.'],
     ['cleanmode',  '清洁模式', 'Clean Mode', '一键进入，可以设置自动退出时间，退出方法就写在页面里。', 'Enter with one click, set the auto‑exit time; how to exit is right on the page.'],

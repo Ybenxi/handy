@@ -1,0 +1,95 @@
+{
+ "schema": 1,
+ "packs": [
+  {
+   "id": "eg-oreo",
+   "name": "EG 奥利奥轴",
+   "nameEN": "EG Oreo",
+   "kind": "线性 · 低沉",
+   "size": 451779,
+   "sha256": "037018ba4e626bca358b66d7e19fd309d4dd2266514918882febf78fce9c7fc2",
+   "file": "eg-oreo.zip"
+  },
+  {
+   "id": "cherrymx-blue-abs",
+   "name": "Cherry 青轴 · ABS 键帽",
+   "nameEN": "Cherry MX Blue · ABS keycaps",
+   "kind": "段落 · 清脆咔哒",
+   "size": 1169175,
+   "sha256": "b3bfecc75ce2e7492c2825bd73cd851acf220b4a81f5d545de2d20490b268bed",
+   "file": "cherrymx-blue-abs.zip"
+  },
+  {
+   "id": "cherrymx-blue-pbt",
+   "name": "Cherry 青轴 · PBT 键帽",
+   "nameEN": "Cherry MX Blue · PBT keycaps",
+   "kind": "段落 · 清脆咔哒",
+   "size": 1147568,
+   "sha256": "d4eef9ac41b0971f25d52c520693d42577dda38a3cdc83df0c32e978bdacf5a0",
+   "file": "cherrymx-blue-pbt.zip"
+  },
+  {
+   "id": "cherrymx-brown-abs",
+   "name": "Cherry 茶轴 · ABS 键帽",
+   "nameEN": "Cherry MX Brown · ABS keycaps",
+   "kind": "段落 · 轻微段落感",
+   "size": 891947,
+   "sha256": "53eea6b6c7b22a51e3f9f5de4a73fc50eb7ee2ca50d69740d477f69bb59dbe07",
+   "file": "cherrymx-brown-abs.zip"
+  },
+  {
+   "id": "cherrymx-brown-pbt",
+   "name": "Cherry 茶轴 · PBT 键帽",
+   "nameEN": "Cherry MX Brown · PBT keycaps",
+   "kind": "段落 · 轻微段落感",
+   "size": 928998,
+   "sha256": "37307a2e2dadf04fdb3d956e01a0dbaed0877725d3282556af7bf9655158d769",
+   "file": "cherrymx-brown-pbt.zip"
+  },
+  {
+   "id": "cherrymx-red-abs",
+   "name": "Cherry 红轴 · ABS 键帽",
+   "nameEN": "Cherry MX Red · ABS keycaps",
+   "kind": "线性 · 轻快",
+   "size": 1013248,
+   "sha256": "aceaccb6cd373f92b669db8ecffe18d72c1bd58f54891692910697b30cd02853",
+   "file": "cherrymx-red-abs.zip"
+  },
+  {
+   "id": "cherrymx-black-abs",
+   "name": "Cherry 黑轴 · ABS 键帽",
+   "nameEN": "Cherry MX Black · ABS keycaps",
+   "kind": "线性 · 偏重",
+   "size": 1118357,
+   "sha256": "5f2a5500897af8aeaa087719bb8c48abb078778e7bfc84c35173d8a9a3d4bc79",
+   "file": "cherrymx-black-abs.zip"
+  },
+  {
+   "id": "cherrymx-black-pbt",
+   "name": "Cherry 黑轴 · PBT 键帽",
+   "nameEN": "Cherry MX Black · PBT keycaps",
+   "kind": "线性 · 偏重",
+   "size": 827039,
+   "sha256": "1080bb864f9cc20214af411b0393548bff209c30cfc99a78f1bf2deca7044e01",
+   "file": "cherrymx-black-pbt.zip"
+  },
+  {
+   "id": "eg-crystal-purple",
+   "name": "EG 水晶紫轴",
+   "nameEN": "EG Crystal Purple",
+   "kind": "段落 · 清亮",
+   "size": 543830,
+   "sha256": "4ea5641e0110516c9634eacdd5ae04b23488ce9dd97ea2d9c9e5b95afa371b13",
+   "file": "eg-crystal-purple.zip"
+  },
+  {
+   "id": "topre-purple-hybrid-pbt",
+   "name": "Topre 紫色混合轴 · PBT 键帽",
+   "nameEN": "Topre Purple Hybrid · PBT keycaps",
+   "kind": "静电容 · 闷而顺滑",
+   "size": 638353,
+   "sha256": "0c58bc76bd86ae78247346a79e4d243c107ef49cc675f52c9679aefd094c989f",
+   "file": "topre-purple-hybrid-pbt.zip"
+  }
+ ]
+}
