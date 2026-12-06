@@ -2,6 +2,13 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.7.1 (2026-12-06)
+<!-- summary: Fixes a crash at launch on some Macs and improves stability. -->
+- Fixed Handy crashing right after launch on some Macs: with iPhone Continuity Camera or certain external cameras (fixed 60 fps only), Privacy Shield set an unsupported camera frame rate. If you turned Privacy Shield off because of this, you can turn it back on after updating.
+- On new installs, Privacy Shield is now off by default: Handy no longer asks for camera access or turns on the camera at first launch. Turn it on in Settings › Privacy Shield if you want it. Existing users keep their current setting.
+- On new installs, Right‑Click Menu is also off by default (still shown in Settings); turn it on in Settings › Right‑Click Menu. Existing users are not affected.
+- Mouse: when the scroll target cannot be determined or the system does not allow synthetic events, smooth scrolling now falls back to normal scrolling instead of leaving the mouse unable to scroll.
+
 ## V1.7.0 (2026-12-06)
 - **Keyboard · Typing Sounds** (new, off by default — turn it on in Settings › Keyboard): mechanical keyboard sounds as you type — satisfying and relaxing.
   - Handy ships with no sounds: pick one of 10 sets — EG Oreo, Cherry MX Blue / Brown / Red / Black (ABS and PBT keycaps), EG Crystal Purple and Topre Purple Hybrid — and click Download (lossless, about 0.5–1 MB each). Downloaded sets can be previewed and deleted one by one or all at once.

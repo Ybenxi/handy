@@ -254,6 +254,7 @@ html[data-theme="auto"] .i-auto, html[data-theme="light"] .i-light, html[data-th
 .download-glow { inset: 0 -10% auto; height: 100%; }
 .download .wrap { position: relative; z-index: 1; }
 .dl-icon { margin: 0 auto 28px; border-radius: 22px; filter: drop-shadow(0 16px 28px rgba(30, 80, 160, .25)); }
+.dl-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .download h2 { font-size: clamp(36px, 5.4vw, 64px); line-height: 1.08; font-weight: 700; margin-bottom: 36px; }
 .sha code { font-size: 11px; word-break: break-all; background: none; color: var(--text-3); }
 

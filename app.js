@@ -286,6 +286,11 @@
   if (dl && CFG.stats) dl.addEventListener('click', () => {
     try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=' + (lang === 'en' ? 'download_en' : 'download')); } catch (e) {}
   });
+  // 国内下载（镜像链接）：单独记 download_cn，和官方下载分开统计
+  const dlCn = document.getElementById('dlCnBtn');
+  if (dlCn && CFG.stats) dlCn.addEventListener('click', () => {
+    try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=download_cn'); } catch (e) {}
+  });
 
   // ---------- 微信群二维码：点击放大 ----------
   const qrBtn = document.getElementById('qrBtn'), qrZoom = document.getElementById('qrZoom');

@@ -29,6 +29,7 @@ window.HANDY_EN = {
  "刘海美化": "Notch Hider",
  "把菜单栏变成纯黑，刘海融进去，看不出来。": "Turns the menu bar pure black so the notch simply disappears.",
  "防窥护盾": "Privacy Shield",
+ "国内下载": "Download (China mirror)",
  "用摄像头在本机识别人脸：你离开座位、转头不看，或者身后有人盯着屏幕，就自动把屏幕模糊遮住，回来立刻恢复。": "Uses the camera to detect faces on‑device. When you step away, look elsewhere, or someone behind you is watching, the screen blurs automatically and comes back the moment you return.",
  "画面只在内存里逐帧分析，不保存、不上传。关掉“守护屏幕”时，摄像头彻底关闭。": "Frames are analyzed in memory only, never saved or uploaded. Turn off “Guard Screen” and the camera is fully released.",
  "效率": "Productivity",
