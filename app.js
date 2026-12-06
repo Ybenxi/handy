@@ -175,7 +175,7 @@
       const nl = part.indexOf('\n');
       const head = part.slice(0, nl).trim();
       const m = head.match(/^V?([\d.]+)\s*(?:[(（]([^)）]+)[)）])?/);
-      return { ver: m ? m[1] : head, date: m && m[2], body: part.slice(nl + 1).trim() };
+      return { ver: m ? m[1] : head, date: m && m[2], body: part.slice(nl + 1).replace(/<!--[\s\S]*?-->/g, '').trim() };   // <!-- summary --> 只给 App 更新弹窗用
     });
     if (IS_CHANGELOG) { renderFull(all); return; }
     const list = all.slice(0, 1);
