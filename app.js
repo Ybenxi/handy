@@ -279,22 +279,32 @@
 
   // ---------- 访问统计（Cloudflare Web Analytics，不用 Cookie）与下载计数：site-config.js 里配了才启用 ----------
   const CFG = window.HANDY_CONFIG || {};
-  if (CFG.cfToken) {
+  // 打开一次 https://suishou.icu/?nostats 后，这个浏览器不再计入访问和下载统计（开发者自己用）；?stats 恢复
+  const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('nostats')) store('handy-nostats', '1');
+  if (qs.has('stats')) store('handy-nostats', null);
+  const noStats = store('handy-nostats') === '1';
+  if (CFG.cfToken && !noStats) {
     const sc = document.createElement('script');
     sc.defer = true;
     sc.src = 'https://static.cloudflareinsights.com/beacon.min.js';
     sc.dataset.cfBeacon = JSON.stringify({ token: CFG.cfToken });
     document.head.appendChild(sc);
   }
+  // 下载点击去重：同一个浏览器一天只记一次（不管点了几次、点的是哪个下载按钮）
+  const countDownload = name => {
+    if (!CFG.stats || noStats) return;
+    const today = new Date().toISOString().slice(0, 10);
+    if (store('handy-dl-day') === today) return;
+    store('handy-dl-day', today);
+    try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=' + name); } catch (e) {}
+  };
   const dl = document.getElementById('dlBtn');
-  if (dl && CFG.stats) dl.addEventListener('click', () => {
-    try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=' + (lang === 'en' ? 'download_en' : 'download')); } catch (e) {}
-  });
+  if (dl) dl.addEventListener('click', () => countDownload(lang === 'en' ? 'download_en' : 'download'));
   // 国内下载（镜像链接）：单独记 download_cn，和官方下载分开统计
   const dlCn = document.getElementById('dlCnBtn');
-  if (dlCn && CFG.stats) dlCn.addEventListener('click', () => {
-    try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=download_cn'); } catch (e) {}
-  });
+  if (dlCn) dlCn.addEventListener('click', () => countDownload('download_cn'));
 
   // ---------- 微信群二维码：点击放大 ----------
   const qrBtn = document.getElementById('qrBtn'), qrZoom = document.getElementById('qrZoom');
