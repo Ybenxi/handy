@@ -1,16 +1,16 @@
 {
-  "version": "1.7.2",
-  "build": 10702,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.2.zip",
+  "version": "1.7.5",
+  "build": 10705,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.5.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.2.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.7.2/Handy-1.7.2.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.5.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.7.5/Handy-1.7.5.zip"
   ],
-  "sha256": "3a2f9114feacdd5c396faf585b391518d7ea430fe09e20b33b039a826edea844",
-  "size": 1601082,
+  "sha256": "a8ae2f75eb494015577c3620763bd69c183ede9539dafb149280a07f20b27ee8",
+  "size": 1674833,
   "minimumSystemVersion": "14.0",
-  "notes": "国内下载更新和键盘音色更快、更稳定。",
-  "notes_en": "Faster, more reliable updates and typing-sound downloads in mainland China.",
+  "notes": "截图可以直接翻译了；菜单栏还能显示 CPU、内存、温度和网速。",
+  "notes_en": "Screenshots can now be translated, and the menu bar can show CPU, memory, temperature and network speed.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }

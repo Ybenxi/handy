@@ -2,6 +2,31 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.7.5 (2026-12-07)
+<!-- summary: Screenshots can now be translated, and the menu bar can show CPU, memory, temperature and network speed. -->
+- Screenshots can now be translated: after selecting an area, click the Translate button next to Recognize Text in the toolbar (or press ⌘T). Handy recognizes the text and translates it — Chinese into English, other languages into Chinese. It uses the system’s built-in offline translation; images and text are never uploaded.
+  - Switch between “Original / Translation” at the top right of the results window; in Recognize Text results you can click “Translation” too.
+  - Requires macOS 15 or later. If a language pack is missing, the results window explains it and offers a “Download Language” button; after one download it works fully offline.
+- The Recognize Text, Translate, Pin to Desktop and Save to Folder buttons on the right of the screenshot toolbar can each be turned off in Settings › Screenshot › Toolbar, so you only see what you use.
+- Tidier screenshot settings: all hotkeys now live on the Shortcuts tab (Capture and Capture & Recognize Text at the top), shown as input fields so it’s clear you can click to change them; the “Capture Now” button is gone.
+- New defaults: no tool is selected automatically after selecting an area (the style bar no longer opens by itself), and the capture sound is off. If you changed either before, your choice is kept.
+- A clearer “Fit to Window” icon in the Recognize Text window.
+- Menu bar collapse adds “Monitor” (formerly the Network Speed page): show CPU usage, memory usage, CPU temperature and network speed in the menu bar — only the items you tick, combined into one item to the right of the double arrow.
+  - Two styles: “Two lines” puts the name above the value; “Single line” uses larger text.
+  - Click it for details on the ticked items (memory used in GB, upload and download speed, etc.) or to open Activity Monitor.
+  - Unticked items are never read, and with everything off it uses no resources at all; CPU temperature is available on Apple silicon Macs.
+
+## V1.7.3 (2026-12-07)
+<!-- summary: Screenshots can now extract text, and you can move your settings to another Mac in one step. -->
+- Screenshots can now recognize text: after selecting an area, click the Recognize Text button in the toolbar (or press ⌘O). A results window opens with the original screenshot on the left and the recognized text in a column on the right — edit it, copy a selection, or Copy All (⌘↩). Works with Chinese and English, entirely on your Mac; images are never uploaded.
+  - There is also a “Capture & Recognize Text” hotkey (⌃⌥O by default, change or clear it in Settings › Screenshot) that shows the text right after you select an area; it is in the menu bar menu too.
+  - Right-click a pinned image to recognize its text as well.
+  - The results window stays pinned on top and follows you across desktops (click the pin to turn this off). Zoom the image (⌘+ / ⌘- / ⌘0 or pinch), save the screenshot (⌘S), and click Edit to change the text, which is read-only by default.
+  - Layout is kept where possible: text on the same line stays together, side-by-side columns (like a sidebar and main text) are kept apart, and paragraphs are separated by a blank line.
+- New “Transfer Settings” (Settings › General): click “Copy Settings Code” to turn this Mac’s settings into a short string, then click “Import Settings Code” on another Mac and paste it to get the same setup after confirming. It carries feature switches, hotkeys, menu order and each feature’s options, and downloads your typing sound automatically; system permissions must be granted again on the new Mac.
+- A cleaner menu bar menu: each feature shows just its name and switch, without the long status line (hover to see it).
+- Fixed the menu bar collapse arrow sometimes showing blank on macOS 14.
+
 ## V1.7.2 (2026-12-06)
 <!-- summary: Faster, more reliable updates and typing-sound downloads in mainland China. -->
 - Update checks, app updates and typing-sound downloads now try a server in mainland China (Tencent Cloud) first, so users there no longer see frequent update or download failures.
