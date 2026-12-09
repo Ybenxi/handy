@@ -1,16 +1,16 @@
 {
-  "version": "1.7.5",
-  "build": 10705,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.5.zip",
+  "version": "1.8.0",
+  "build": 10800,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.0.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.7.5.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.7.5/Handy-1.7.5.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.0.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.8.0/Handy-1.8.0.zip"
   ],
-  "sha256": "a8ae2f75eb494015577c3620763bd69c183ede9539dafb149280a07f20b27ee8",
-  "size": 1674833,
+  "sha256": "557ea42607cf6396a8027abf647e000bf2a201229a9ee26b7feead3fc927a3f8",
+  "size": 2264974,
   "minimumSystemVersion": "14.0",
-  "notes": "截图可以直接翻译了；菜单栏还能显示 CPU、内存、温度和网速。",
-  "notes_en": "Screenshots can now be translated, and the menu bar can show CPU, memory, temperature and network speed.",
+  "notes": "新增“启动台”：在 macOS 26 / 27 上把熟悉的启动台带回来，触控板捏合就能打开。",
+  "notes_en": "New Launchpad: brings the familiar Launchpad back on macOS 26 and 27 — just pinch on the trackpad.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }

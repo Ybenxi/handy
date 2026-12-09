@@ -2,6 +2,29 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.8.0 (2026-12-09)
+<!-- summary: New Launchpad: brings the familiar Launchpad back on macOS 26 and 27 — just pinch on the trackpad. -->
+- New Launchpad (only shown on macOS 26 and later, where the system Launchpad was replaced by “Apps”): a full-screen view of all your apps that works like the Launchpad you know.
+  - Pinch to open: pinch your thumb and three fingers together on the trackpad to open it, spread them to close it. It follows your fingers, and letting go halfway cancels. When Launchpad is closed, spreading shows the desktop and pinching again brings the windows back. While this is on, the system’s own pinch gesture steps aside for Handy; turning the option or the feature off, or quitting Handy, gives it back (only changed temporarily, your trackpad settings are never touched).
+  - Pages: swipe left or right with two fingers, scroll the mouse wheel, press the arrow keys, or click the dots at the bottom.
+  - Search: just start typing. Chinese names, full pinyin and pinyin initials all work; use the arrow keys to pick and Return to open.
+  - Arrange: drag an icon to move it; hold it over another icon to make a folder (named after the app category, click the name to rename); drag an icon out of the folder panel to take it out; hold at the left or right edge to change pages.
+  - Other ways to open it: in Settings › Launchpad turn on “Dock Icon” to replace the system “Apps” icon in the Dock with “Launchpad”: click once to open, again to close. Turning the feature off puts the system icon back. You can also record your own hotkey.
+  - The first layout follows the old Launchpad: system apps first, utilities in an “Other” folder, the rest by name. Newly installed apps go to the end; apps that briefly disappear while updating return to their old spot.
+  - Uses nothing when you’re not using it: the interface is built only when opened, and released 3 minutes after you close it.
+- Launchpad: hold an icon for half a second to enter edit mode — icons jiggle and apps that can be removed show an ×. Click × to see the app and the settings, caches and other files it left behind, tick what to remove and move it all to the Trash (powered by Cleaner’s uninstaller). System apps and Handy itself have no ×. Click empty space or press Esc to finish.
+- Launchpad: right-click an icon to rename it (only in Launchpad), hide it or uninstall it. Hidden apps can also be picked in Settings › Launchpad › Hidden Apps; unhiding puts them back where they were.
+- Launchpad: new “Full Screen” option (on by default) covers the Dock and the menu bar while Launchpad is open.
+- Launchpad: opening it no longer jumps to another desktop (it used to switch to the desktop holding Handy’s settings window).
+- Launchpad: the search field now looks like the classic Launchpad one (translucent rounded box with the magnifier and “Search” centered).
+- Launchpad: dragging slowly onto another icon now makes a folder (the target used to get pushed aside first); it no longer closes by itself when the menu bar or Dock shows or hides.
+- Launchpad settings are simpler: the Dock icon is a switch, the hotkey has a clear button and is unset by default, and hotkeys are checked for conflicts with Handy’s other hotkeys, system shortcuts and single ⌘ shortcuts (screenshot hotkeys too). If the Launchpad Dock icon is still there after turning the feature off, clicking it opens the system “Apps” instead of doing nothing.
+- Diagnostics merged: “Copy Diagnostic Info” is gone; “Export Diagnostics” now also includes the status of every feature plus Launchpad and Notch Styling details and recent logs — one file is all we need.
+- Fixed: after turning off Notch Styling the menu bar stayed black. Only the current desktop used to be restored; now every desktop gets its original wallpaper back. Settings › Notch Styling adds a “Restore Original Wallpaper” button that turns it off, restores and cleans up in one go.
+- Fixed: choosing an Aerial (moving) wallpaper with Notch Styling on replaced it with the default wallpaper plus a black bar. Wallpapers without an image file (Aerials, dynamic themes) are now left as they are, with a note in settings.
+- Notch Styling pauses automatically while Liu Hai is running, so the two no longer fight over the wallpaper; its settings page has clearer wording.
+- More accurate Launchpad pinch (tuned with real trackpad recordings): large trackpads and a big thumb contact are no longer mistaken for a palm, a thumb-and-fingers pinch is no longer taken for a four-finger swipe, and the natural spread when fingers land no longer triggers Show Desktop.
+
 ## V1.7.5 (2026-12-07)
 <!-- summary: Screenshots can now be translated, and the menu bar can show CPU, memory, temperature and network speed. -->
 - Screenshots can now be translated: after selecting an area, click the Translate button next to Recognize Text in the toolbar (or press ⌘T). Handy recognizes the text and translates it — Chinese into English, other languages into Chinese. It uses the system’s built-in offline translation; images and text are never uploaded.
