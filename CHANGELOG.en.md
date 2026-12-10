@@ -2,6 +2,14 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.8.3 (2026-12-10)
+<!-- summary: Fixes Menu Bar Folding finding no icons on macOS 27; you can now choose which items show at the bottom of the Handy menu, and “About” shows the version. -->
+- Fixed: on macOS 27 Menu Bar Folding couldn't find any menu bar icons; Settings showed “0 icons in the menu bar” and the bar was empty. The new system no longer exposes menu bar icons through the old window list, so Handy now reads the system's menu bar window list instead, and if the system files every icon under Control Center, it works out the real app from the icon's position in the background.
+- More detailed Menu Bar Folding info in the diagnostics package, to help with future macOS versions.
+- New: Settings › General › Menu Bar Menu lets you hide “Check for Updates”, “Changelog”, “Contact Us” and “About” in the Handy menu (“Settings…” and “Quit” always stay; with Check for Updates hidden, “Update Now” still appears when a new version is out).
+- “About” in the menu now shows the current version number.
+- New: About › Support & Feedback › Support the Author: an optional, voluntary tip to buy the author a tea or coffee (every feature stays free either way).
+
 ## V1.8.2 (2026-12-10)
 <!-- summary: Fixes Menu Bar Folding with multiple displays: the bar was wider than the screen and mixed in icons from the other display. -->
 - Fixed: with two or more displays, Menu Bar Folding also counted the same icons on the other display's menu bar as folded (showing a doubled count like “31 icons folded”), so the bar from the double arrow was wider than the screen and jumbled. Only the display with the double arrow counts now: folded icons are the row pushed out right next to the divider, shown icons are the ones on that display.
