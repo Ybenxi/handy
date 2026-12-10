@@ -1,16 +1,16 @@
 {
-  "version": "1.8.0",
-  "build": 10800,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.0.zip",
+  "version": "1.8.1",
+  "build": 10801,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.1.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.0.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.8.0/Handy-1.8.0.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.1.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.8.1/Handy-1.8.1.zip"
   ],
-  "sha256": "557ea42607cf6396a8027abf647e000bf2a201229a9ee26b7feead3fc927a3f8",
-  "size": 2264974,
+  "sha256": "bf3ca68bdc5254c325b5292b54fb5e90432511aadb2fdff8b4e44d045d4db6f9",
+  "size": 2273424,
   "minimumSystemVersion": "14.0",
-  "notes": "新增“启动台”：在 macOS 26 / 27 上把熟悉的启动台带回来，触控板捏合就能打开。",
-  "notes_en": "New Launchpad: brings the familiar Launchpad back on macOS 26 and 27 — just pinch on the trackpad.",
+  "notes": "修复菜单栏折叠：点双箭头弹出的小条有时一片空白，或显示成别的内容。",
+  "notes_en": "Fixes the Menu Bar Folding bar sometimes showing up empty or with the wrong icons.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }

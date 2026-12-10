@@ -2,6 +2,10 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.8.1 (2026-12-10)
+<!-- summary: Fixes the Menu Bar Folding bar sometimes showing up empty or with the wrong icons. -->
+- Fixed: the bar that drops down from the double arrow was sometimes empty, or showed the wrong things. Folded icons are pushed off screen, where macOS stops drawing them, so capturing them gave a blank image (and on newer systems sometimes something else). Handy now only captures icons while they are actually on screen and remembers them; icons it has never seen are captured once by briefly expanding the menu bar the first time you open the bar; if the menu bar is too crowded to capture them, the app icon or a system symbol is shown instead of an empty space. The icon layout in Settings works the same way.
+
 ## V1.8.0 (2026-12-09)
 <!-- summary: New Launchpad: brings the familiar Launchpad back on macOS 26 and 27 — just pinch on the trackpad. -->
 - New Launchpad (only shown on macOS 26 and later, where the system Launchpad was replaced by “Apps”): a full-screen view of all your apps that works like the Launchpad you know.
