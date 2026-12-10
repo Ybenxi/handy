@@ -2,6 +2,12 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.8.2 (2026-12-10)
+<!-- summary: Fixes Menu Bar Folding with multiple displays: the bar was wider than the screen and mixed in icons from the other display. -->
+- Fixed: with two or more displays, Menu Bar Folding also counted the same icons on the other display's menu bar as folded (showing a doubled count like “31 icons folded”), so the bar from the double arrow was wider than the screen and jumbled. Only the display with the double arrow counts now: folded icons are the row pushed out right next to the divider, shown icons are the ones on that display.
+- Fixed: on some Macs the bar that drops down from the double arrow was wider than the screen, showed things that weren't menu bar icons, and cut off the top of the icons. Hidden spacers from other menu bar managers (Hidden Bar, Bartender, etc.) and other windows at the same level were being treated as icons. Only normal-sized icons in the menu bar are listed now, and when the bar is too wide the scroll bar floats on top instead of pushing the icons out.
+- The diagnostics package now includes Menu Bar Folding scan details (app names and positions only, no screenshots).
+
 ## V1.8.1 (2026-12-10)
 <!-- summary: Fixes the Menu Bar Folding bar sometimes showing up empty or with the wrong icons. -->
 - Fixed: the bar that drops down from the double arrow was sometimes empty, or showed the wrong things. Folded icons are pushed off screen, where macOS stops drawing them, so capturing them gave a blank image (and on newer systems sometimes something else). Handy now only captures icons while they are actually on screen and remembers them; icons it has never seen are captured once by briefly expanding the menu bar the first time you open the bar; if the menu bar is too crowded to capture them, the app icon or a system symbol is shown instead of an empty space. The icon layout in Settings works the same way.
