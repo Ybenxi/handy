@@ -2,6 +2,16 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.9.0 (2026-12-17)
+<!-- summary: Translate between English and Chinese, ask follow-up questions and paste screenshots for local text recognition. -->
+- Enable Translate in Settings and supply an API key. Press ⌃⌥T to show or close the right-aligned window. It stays on top by default and can be unpinned.
+- Paste text or drop an image. Review locally recognized text and add a question before pressing Return. The image stays on the Mac. System translation in screenshot OCR remains separate.
+- Choose a direction or use automatic translation, ask follow-up questions, listen to English and combine custom professional backgrounds and preferences.
+- Compare translations side by side and scroll through earlier messages. Shift-Return inserts a line break. Command-Return copies the answer and closes the window. Fixed overlapping input hints and cleaned up Markdown formatting.
+- Related context lasts two hours by default. Learn commonly adopted translations locally, optionally keep history, export records and restore JSON backups.
+- API keys stay in Keychain. The provider may charge for requests and receive relevant context, terminology and preferences. Remove sensitive data before sending.
+- The menu bar panel uses native switches and circular icons that reflect each feature’s state. It preserves the configured order and visibility. Screenshot shortcuts remain available while the panel or translation actions are open. Fixed a crash drawing shortcut labels when a font was unavailable.
+
 ## V1.8.3 (2026-12-10)
 <!-- summary: Fixes Menu Bar Folding finding no icons on macOS 27; you can now choose which items show at the bottom of the Handy menu, and “About” shows the version. -->
 - Fixed: on macOS 27 Menu Bar Folding couldn't find any menu bar icons; Settings showed “0 icons in the menu bar” and the bar was empty. The new system no longer exposes menu bar icons through the old window list, so Handy now reads the system's menu bar window list instead, and if the system files every icon under Control Center, it works out the real app from the icon's position in the background.

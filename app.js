@@ -22,10 +22,10 @@
   if (missing.length) console.warn('[i18n] 缺英文：', missing);
 
   const META = {
-    zh: { title: '随手 — 一个菜单栏图标，装下十四个顺手的小工具',
-          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、窗口切换、打字音效、清理、清洁模式……功能全部在本机运行，只在检查更新时联网。' },
-    en: { title: 'Handy — Fourteen handy tools in one menu bar icon',
-          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, window switcher, typing sounds, cleanup and clean mode. Everything runs on your Mac; it only goes online to check for updates.' },
+    zh: { title: '随手 — 一个菜单栏图标，装下十五个顺手的小工具',
+          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、翻译、窗口切换、打字音效、清理、清洁模式……除了可选的联网翻译，功能都在本机运行。' },
+    en: { title: 'Handy — Fifteen handy tools in one menu bar icon',
+          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, translation, window switcher, typing sounds, cleanup and clean mode. Everything runs on your Mac except optional online translation.' },
   };
 
   function applyLang() {

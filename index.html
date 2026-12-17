@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>随手 — 一个菜单栏图标，装下十四个顺手的小工具</title>
-<meta name="description" content="随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理、清洁模式……功能全部在本机运行，只在检查更新时联网。">
+<title>随手 — 一个菜单栏图标，装下十五个顺手的小工具</title>
+<meta name="description" content="随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、翻译、清理、清洁模式……除了可选的联网翻译，功能都在本机运行。">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="style.css?v=cbd31ab2">
@@ -42,8 +42,8 @@
   <div class="wrap hero-text reveal">
     <img class="hero-icon" src="assets/icon.png" alt="随手图标" width="112" height="112">
     <p class="eyebrow">随手</p>
-    <h1>一个图标，<br class="br-sm">十四件趁手工具。</h1>
-    <p class="lead">截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、清理……<br>原生 macOS 菜单栏 App，功能全部在本机运行，只在检查更新时联网。</p>
+    <h1>一个图标，<br class="br-sm">十五件趁手工具。</h1>
+    <p class="lead">截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、翻译、清理……<br>原生 macOS 菜单栏 App，除了可选的联网翻译，功能都在本机运行。</p>
     <div class="cta">
       <a class="btn btn-lg" href="#download" data-dl>
         <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
@@ -62,7 +62,7 @@
 
 <!-- 数字条 -->
 <section class="stats wrap reveal">
-  <div><b>14</b><span>个小工具</span></div>
+  <div><b>15</b><span>个小工具</span></div>
   <div><b><span data-size-short>1.5</span><small>MB</small></b><span>下载体积</span></div>
   <div><b>0</b><span>账号与广告</span></div>
   <div><b>0%</b><span>停用后的占用</span></div>
@@ -116,7 +116,18 @@
 
     <div class="group reveal">
       <h3 class="group-title">效率</h3>
-      <div class="cards cards-3">
+      <div class="cards">
+        <article class="card card-feature" style="--c1:#29d6b5;--c2:#0a99b0">
+          <div class="feature-text">
+            <div class="tile"><svg viewBox="0 0 24 24"><path d="M4.5 4.5h15v11h-8l-4 4v-4h-3z"/><path d="m9 12.5 3-6 3 6M10 10.7h4"/></svg></div>
+            <h4>翻译</h4>
+            <p>按 ⌃⌥T 打开翻译窗口，粘贴文字、截图或拖入图片，中英互译，还能解读术语、接着追问。可以设置专业背景，常用译法会自动记住。</p>
+            <p class="muted">默认关闭，需要填写自己的 API Key（豆包、DeepSeek、OpenAI 或兼容服务），服务商可能收费。图片只在本机识别，提交后文字会发给你选的服务商。</p>
+          </div>
+          <img class="feature-shot themed" data-shot="translate" alt="翻译窗口" loading="lazy">
+        </article>
+      </div>
+      <div class="cards cards-3" style="margin-top:20px">
         <article class="card" style="--c1:#5b8def;--c2:#3554c8">
           <div class="tile"><svg viewBox="0 0 24 24"><rect x="4.5" y="3.5" width="15" height="17" rx="2"/><path d="M8 15V9l2 2.5L12 9v6M15 9v6m-1.8-1.8L15 15l1.8-1.8"/></svg></div>
           <h4>Markdown</h4>
@@ -228,7 +239,7 @@
       <p class="eyebrow">隐私与资源</p>
       <h2>关掉，<br>就是真的关掉。</h2>
       <ul class="ticks">
-        <li><b>只在检查更新时联网。</b>每天看一次有没有新版本（可以关掉）；打字音效的音色只在你点“下载”时才下载；没有账号，没有广告。</li>
+        <li><b>什么时候联网，说清楚。</b>每天看一次有没有新版本（可以关掉）；打字音效的音色只在你点“下载”时才下载；翻译默认关闭，开启后只在你提交或测试时，把内容和相关的前文、背景、偏好直接发给你选的服务商，API Key 存在本机钥匙串。没有账号，没有广告。</li>
         <li><b>匿名统计，可以关掉。</b>检查更新时（每天一次，以及你手动检查时）顺带发一份：随机安装编号（本机生成，与硬件和账号无关）、App 和 macOS 版本、机型、语言、启用了哪些功能、各功能的设置（只有开关和数值）和使用次数。不含任何文字、文件名、截图或屏幕内容；在“设置 › 关于 › 隐私”里随时可以关掉。</li>
         <li><b>停用即释放。</b>停用的功能不注册快捷键、不开摄像头、不扫描屏幕；关掉设置窗口，它占的内存也会放掉。</li>
         <li><b>占用看得见。</b>“资源占用”页实时显示随手的内存、CPU、唤醒次数和耗电等级，每个功能常驻时要花多少也写得清清楚楚。</li>
@@ -376,13 +387,13 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <div class="brand"><img src="assets/icon.png" alt="" width="20" height="20"><span data-brand>随手</span></div>
-    <p>功能全部在本机运行，只在检查更新时联网 · 免费 · Markdown 渲染使用 marked（MIT）</p>
+    <p>除了可选的联网翻译，功能都在本机运行 · 免费 · Markdown 渲染使用 marked（MIT）</p>
   </div>
 </footer>
 
 <script src="assets/marked.min.js"></script>
 <script src="site-config.js?v=00500e9b"></script>
-<script src="i18n.js?v=27e1c7d8"></script>
-<script src="app.js?v=c7e22365"></script>
+<script src="i18n.js?v=b7d7f012"></script>
+<script src="app.js?v=51a87609"></script>
 </body>
 </html>

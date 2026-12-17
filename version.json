@@ -1,16 +1,16 @@
 {
-  "version": "1.8.3",
-  "build": 10803,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.3.zip",
+  "version": "1.9.0",
+  "build": 10900,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.0.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.8.3.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.8.3/Handy-1.8.3.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.0.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.9.0/Handy-1.9.0.zip"
   ],
-  "sha256": "f47b5219e3bd5b65b7d168005326ba8f5894350b8b9be3e0942c4ae628d7a511",
-  "size": 2356255,
+  "sha256": "333e666ac0c9d92f47d4b2f542b16512da7332eba23bd7945755f6353c05d214",
+  "size": 2469155,
   "minimumSystemVersion": "14.0",
-  "notes": "修复 macOS 27 上菜单栏折叠认不出图标；随手菜单下面几项可以自己选显示哪些，“关于”带上版本号。",
-  "notes_en": "Fixes Menu Bar Folding finding no icons on macOS 27; you can now choose which items show at the bottom of the Handy menu, and “About” shows the version.",
+  "notes": "新增中英翻译与连续追问，可粘贴文字、截图或拖入图片，支持专业背景、自动记忆和数据导出。",
+  "notes_en": "Translate between English and Chinese, ask follow-up questions and paste screenshots for local text recognition.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }
