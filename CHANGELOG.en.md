@@ -2,6 +2,12 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.9.1 (2026-12-17)
+<!-- summary: Translate now starts with simpler, more general professional backgrounds. -->
+- Translate: the default professional backgrounds are now just Finance and Banking, with more general guidance, both off by default. Use Add Background to write your own for any other field. Backgrounds you turned on or edited stay as they are.
+- Fixed: importing a configuration code could turn on Translate's professional backgrounds automatically.
+- Fixed: a rare crash when opening the Markdown editor.
+
 ## V1.9.0 (2026-12-17)
 <!-- summary: Translate between English and Chinese, ask follow-up questions and paste screenshots for local text recognition. -->
 - Enable Translate in Settings and supply an API key. Press ⌃⌥T to show or close the right-aligned window. It stays on top by default and can be unpinned.

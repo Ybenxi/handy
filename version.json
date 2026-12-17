@@ -1,16 +1,16 @@
 {
-  "version": "1.9.0",
-  "build": 10900,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.0.zip",
+  "version": "1.9.1",
+  "build": 10901,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.1.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.0.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.9.0/Handy-1.9.0.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.1.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.9.1/Handy-1.9.1.zip"
   ],
-  "sha256": "333e666ac0c9d92f47d4b2f542b16512da7332eba23bd7945755f6353c05d214",
-  "size": 2469155,
+  "sha256": "0980d5ce1024e656eadb8b0b78919d45b973fac98d93546e067c8df64afc60aa",
+  "size": 2468554,
   "minimumSystemVersion": "14.0",
-  "notes": "新增中英翻译与连续追问，可粘贴文字、截图或拖入图片，支持专业背景、自动记忆和数据导出。",
-  "notes_en": "Translate between English and Chinese, ask follow-up questions and paste screenshots for local text recognition.",
+  "notes": "翻译的默认专业背景更通用，也可以自己添加。",
+  "notes_en": "Translate now starts with simpler, more general professional backgrounds.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }
