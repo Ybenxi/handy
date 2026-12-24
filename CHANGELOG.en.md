@@ -2,6 +2,32 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.9.4 (2026-12-22)
+<!-- summary: Fixed menu bar folding on macOS 27.3, and four-finger swipes between desktops no longer open Launchpad by accident. -->
+- Fixed: on macOS 27.3 menu bar folding did nothing and the bar under the double arrow was empty. The new system manages all menu bar icons itself, so the old way of folding and recognizing them stopped working. Folding, the drop-down bar and drag-to-arrange in Settings have been rebuilt for it. macOS 27.2 and earlier are not affected.
+- On macOS 27.3, clicking an icon in the bar opens its menu right next to the double arrow while the icon stays folded. The bar shows app icons. The « button on the left belongs to macOS and expands sideways; Handy’s own double arrow drops the bar down.
+- In the icon layout settings, Handy’s system monitor now has its own gauge icon instead of looking the same as Handy’s main icon.
+- Fixed: on macOS 27.3 the double arrow could end up inside the folded area after reopening Handy. It now moves back to its place automatically.
+- Fixed: swiping between desktops with four fingers could open Launchpad if your fingers drew together slightly. Handy now checks whether the fingers move toward each other or all in one direction, and only opens for a real pinch.
+- Fixed: closing Launchpad could switch you to another desktop, and images pinned to all desktops could stay on just one after opening Launchpad.
+
+## V1.9.3 (2026-12-21)
+<!-- summary: Screenshots now work while Handy shows an alert, and NTFS disks eject with a single click. -->
+- Fixed: while Handy showed an alert (such as an update prompt or an eject error), the screenshot shortcut showed the overlay but you could not select an area. Screenshots, pinned images and text recognition now work with an alert open.
+- NTFS Read-Write: one click on Eject is now enough. Previously macOS remounted the disk read-only right after the read-write mount was removed, so you had to click again and the second click could fail. Handy now waits for the data to be written, removes that read-only mount too and retries if needed.
+- NTFS Read-Write: some enclosures reappear in the list right after ejecting (already ejected and not mounted). It used to look as if the eject had not worked, and clicking again could leave a spinner running forever. Handy now shows Ejected, safe to unplug, hides the buttons and no longer treats the disk as newly plugged in.
+- Fixed: uninstalling an app in Clean often left administrator-owned files in /Library (helper tools, launch daemons, logs) with a message that some items could not be moved. Handy now asks for your administrator password once, unloads the launch daemons and moves those files to the Trash, owned by you so you can empty or restore them.
+
+## V1.9.2 (2026-12-19)
+<!-- summary: New NTFS Read-Write: write to Windows-formatted USB drives and external disks on your Mac, for free, without lowering system security. -->
+- New NTFS Read-Write. It is off and hidden from Settings and the menu by default: turn it on under Settings › General › Manage Features, then enable it under System › NTFS Read-Write. Plug in an NTFS USB drive or external disk, click Mount as Read-Write and enter your Mac password once. Click Eject when you are done (no password needed; ejecting in Finder works too).
+- Requires the free fuse-t (free for non-commercial use, not bundled with Handy). The page shows whether it is installed and how to install it. No kernel extension and no need to lower security in Recovery.
+- Optional: Mount as Read-Write when plugged in (off by default; otherwise a notification offers a Mount as Read-Write button), and Use Windows-Compatible File Names (on by default, so you cannot create names Windows cannot open).
+- Disks from a hibernated Windows or with Fast Startup on stay read-only, with a hint to shut Windows down fully first. If an app is still using the disk, Handy tells you which one instead of forcing the eject. Disks stay mounted if Handy quits and are recognized the next time it starts.
+- Read-write support comes from the open-source ntfs-3g (GPL-2). See About › Open Source Licenses for the license and source code.
+- Fixed: the menu bar could briefly flash when clicking the menu bar folding chevron.
+- Improved: clicking an icon in the folded bar now restores it to the menu bar (right above where you clicked) and opens its menu at the same time, instead of folding it away again after a few seconds.
+
 ## V1.9.1 (2026-12-17)
 <!-- summary: Translate now starts with simpler, more general professional backgrounds. -->
 - Translate: the default professional backgrounds are now just Finance and Banking, with more general guidance, both off by default. Use Add Background to write your own for any other field. Backgrounds you turned on or edited stay as they are.

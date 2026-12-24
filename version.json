@@ -1,16 +1,16 @@
 {
-  "version": "1.9.1",
-  "build": 10901,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.1.zip",
+  "version": "1.9.4",
+  "build": 10904,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.4.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.1.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.9.1/Handy-1.9.1.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.4.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.9.4/Handy-1.9.4.zip"
   ],
-  "sha256": "0980d5ce1024e656eadb8b0b78919d45b973fac98d93546e067c8df64afc60aa",
-  "size": 2468554,
+  "sha256": "3c22026668e44b5fd95327be2f9a5b40f1d3c50b6c6cf7f1c5805d131b6619b5",
+  "size": 2650842,
   "minimumSystemVersion": "14.0",
-  "notes": "翻译的默认专业背景更通用，也可以自己添加。",
-  "notes_en": "Translate now starts with simpler, more general professional backgrounds.",
+  "notes": "修复 macOS 27.3 上菜单栏折叠失效；四指切换桌面不再误开启动台。",
+  "notes_en": "Fixed menu bar folding on macOS 27.3, and four-finger swipes between desktops no longer open Launchpad by accident.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }
