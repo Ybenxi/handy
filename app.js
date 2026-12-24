@@ -22,10 +22,10 @@
   if (missing.length) console.warn('[i18n] 缺英文：', missing);
 
   const META = {
-    zh: { title: '随手 — 一个菜单栏图标，装下十五个顺手的小工具',
-          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、看图、防窥、Markdown、右键菜单、菜单栏折叠、翻译、窗口切换、打字音效、清理、清洁模式……除了可选的联网翻译，功能都在本机运行。' },
-    en: { title: 'Handy — Fifteen handy tools in one menu bar icon',
-          desc: 'Handy is a native macOS menu bar toolkit: screenshots, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, translation, window switcher, typing sounds, cleanup and clean mode. Everything runs on your Mac except optional online translation.' },
+    zh: { title: '随手 — 一个菜单栏图标，装下十六个顺手的小工具',
+          desc: '随手（Handy）是一款原生 macOS 菜单栏工具集：截图、启动台、看图、防窥、Markdown、右键菜单、菜单栏折叠、翻译、窗口切换、打字音效、清理、清洁模式……除了可选的联网翻译，功能都在本机运行。' },
+    en: { title: 'Handy — Sixteen handy tools in one menu bar icon',
+          desc: 'Handy is a native macOS menu bar toolkit: screenshots, Launchpad, image viewer, privacy shield, Markdown, Finder right-click menu, menu bar folding, translation, window switcher, typing sounds, cleanup and clean mode. Everything runs on your Mac except optional online translation.' },
   };
 
   function applyLang() {
@@ -134,14 +134,13 @@
       const zip = `Handy-${info.ver}.dmg`;
       document.querySelectorAll('[data-version]').forEach(e => e.textContent = 'V' + info.ver);
       document.querySelectorAll('[data-zipname]').forEach(e => e.textContent = zip);
-      // 部署到 GitHub Pages 时安装包放在 Releases（site-config.js 里写 repo）；本地预览用 downloads/
-      const repo = (window.HANDY_CONFIG || {}).repo;
-      const dl = document.getElementById('dlBtn');
-      if (dl) dl.href = repo ? `https://github.com/${repo}/releases/download/v${info.ver}/${zip}` : `downloads/${zip}`;
-      // 国内下载：腾讯云 COS（site-config.js 里写 cn，发布时 deploy.sh 同步上传）
-      const cn = (window.HANDY_CONFIG || {}).cn;
-      const dlCn = document.getElementById('dlCnBtn');
-      if (dlCn && cn) dlCn.href = `${cn.replace(/\/$/, '')}/downloads/${zip}`;
+      // 主按钮走腾讯云 COS（site-config.js 的 cn），备用按钮走 GitHub Releases（repo）；都没配置就是本地预览，用 downloads/
+      const { repo, cn } = window.HANDY_CONFIG || {};
+      const gh = repo && `https://github.com/${repo}/releases/download/v${info.ver}/${zip}`;
+      const cos = cn && `${cn.replace(/\/$/, '')}/downloads/${zip}`;
+      const dl = document.getElementById('dlBtn'), alt = document.getElementById('dlAltBtn');
+      if (dl) dl.href = cos || gh || `downloads/${zip}`;
+      if (alt) alt.href = gh || `downloads/${zip}`;
     }
     if (info.size) {
       document.querySelectorAll('[data-size]').forEach(e => e.textContent = fmtSize(info.size) + ' MB');
@@ -301,10 +300,10 @@
     try { navigator.sendBeacon(CFG.stats.replace(/\/$/, '') + '/e?n=' + name); } catch (e) {}
   };
   const dl = document.getElementById('dlBtn');
-  if (dl) dl.addEventListener('click', () => countDownload(lang === 'en' ? 'download_en' : 'download'));
-  // 国内下载（镜像链接）：单独记 download_cn，和官方下载分开统计
-  const dlCn = document.getElementById('dlCnBtn');
-  if (dlCn) dlCn.addEventListener('click', () => countDownload('download_cn'));
+  if (dl) dl.addEventListener('click', () => countDownload(lang === 'en' ? 'download_en' : 'download_cn'));
+  // 统计口径不变：download_cn = 国内线路（现在是主按钮），download = GitHub（现在是备用按钮），download_en = 英文页主按钮
+  const dlAlt = document.getElementById('dlAltBtn');
+  if (dlAlt) dlAlt.addEventListener('click', () => countDownload('download'));
 
   // ---------- 微信群二维码：点击放大 ----------
   const qrBtn = document.getElementById('qrBtn'), qrZoom = document.getElementById('qrZoom');
