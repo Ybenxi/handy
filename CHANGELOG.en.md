@@ -2,6 +2,10 @@
 
 English translation of CHANGELOG.md, used by the website. When adding a release to CHANGELOG.md, add the same entry here.
 
+## V1.9.5 (2026-12-24)
+<!-- summary: Fixed menu bar folding repeating for a long time and using CPU on macOS 27.3. -->
+- Fixed: on macOS 27.3, after sleep and wake or after connecting or disconnecting a display, menu bar folding could keep repeating, use about 10% CPU and make icons in the drop-down bar slow to respond. Handy now waits for the screens to settle and folds once. macOS 27.2 and earlier are not affected.
+
 ## V1.9.4 (2026-12-22)
 <!-- summary: Fixed menu bar folding on macOS 27.3, and four-finger swipes between desktops no longer open Launchpad by accident. -->
 - Fixed: on macOS 27.3 menu bar folding did nothing and the bar under the double arrow was empty. The new system manages all menu bar icons itself, so the old way of folding and recognizing them stopped working. Folding, the drop-down bar and drag-to-arrange in Settings have been rebuilt for it. macOS 27.2 and earlier are not affected.

@@ -1,16 +1,16 @@
 {
-  "version": "1.9.4",
-  "build": 10904,
-  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.4.zip",
+  "version": "1.9.5",
+  "build": 10905,
+  "url": "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.5.zip",
   "mirrors": [
-    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.4.zip",
-    "https://github.com/Ybenxi/handy/releases/download/v1.9.4/Handy-1.9.4.zip"
+    "https://suishou-1317558667.cos.ap-shanghai.myqcloud.com/downloads/Handy-1.9.5.zip",
+    "https://github.com/Ybenxi/handy/releases/download/v1.9.5/Handy-1.9.5.zip"
   ],
-  "sha256": "3c22026668e44b5fd95327be2f9a5b40f1d3c50b6c6cf7f1c5805d131b6619b5",
-  "size": 2650842,
+  "sha256": "9cf3a2005607bc56ddf88d4d12e3c5394eb2c9489e90fbc4ed47734e9d943cef",
+  "size": 2652034,
   "minimumSystemVersion": "14.0",
-  "notes": "修复 macOS 27.3 上菜单栏折叠失效；四指切换桌面不再误开启动台。",
-  "notes_en": "Fixed menu bar folding on macOS 27.3, and four-finger swipes between desktops no longer open Launchpad by accident.",
+  "notes": "修复 macOS 27.3 上菜单栏折叠可能长时间反复重折、占用 CPU 的问题。",
+  "notes_en": "Fixed menu bar folding repeating for a long time and using CPU on macOS 27.3.",
   "changelog": "https://suishou.icu/changelog.html",
   "stats": "https://stats.suishou.icu/ping"
 }
